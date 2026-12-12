@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 7 · Repaso y Examen de Inglés</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-app">
+  <!-- AppBar minimalista de 1 sola fila estilo Flutter -->
+  <nav class="navbar sticky-top bg-white border-bottom shadow-sm app-bar">
+    <div class="container-fluid px-3 flex-nowrap gap-2">
+      <div class="d-flex align-items-center gap-2 min-w-0">
+        <button
+          class="btn btn-outline-primary btn-sm fw-semibold text-nowrap"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#navDrawer"
+          aria-controls="navDrawer"
+          aria-label="Abrir menú"
+        >
+          ☰ Menú
+        </button>
+        <div class="d-flex align-items-center gap-2 min-w-0">
+          <div class="brand-dots d-none d-sm-flex" aria-hidden="true">
+            <span class="dot d1"></span>
+            <span class="dot d2"></span>
+            <span class="dot d3"></span>
+            <span class="dot d4"></span>
+          </div>
+          <span id="currentViewTitle" class="fw-bold text-pm text-truncate">Inicio y Plan</span>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <div class="form-check form-switch m-0 d-flex align-items-center gap-2 bg-light border rounded-pill px-2 py-1">
+          <input class="form-check-input m-0" type="checkbox" role="switch" id="duoToggle" checked />
+          <label class="form-check-label small fw-semibold text-pm text-nowrap" for="duoToggle" title="Pasa el cursor sobre palabras subrayadas para ver su traducción">
+            Duolingo ES
+          </label>
+        </div>
+
+        <button
+          class="btn btn-light border btn-sm fw-semibold text-nowrap"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#toolsDrawer"
+          aria-controls="toolsDrawer"
+          title="Diccionario rápido y reloj"
+        >
+          📚 Ayuda
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Drawer Izquierdo (Menú principal estilo Flutter) -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="navDrawer" aria-labelledby="navDrawerLabel">
+    <div class="offcanvas-header border-bottom">
+      <div class="d-flex align-items-center gap-2">
+        <div class="brand-dots" aria-hidden="true">
+          <span class="dot d1"></span>
+          <span class="dot d2"></span>
+          <span class="dot d3"></span>
+          <span class="dot d4"></span>
+        </div>
+        <div>
+          <h5 class="offcanvas-title fw-bold text-pm mb-0" id="navDrawerLabel">Módulo 7 · Advanced 07</h5>
+          <div id="drawerProgressText" class="small text-muted">0 / 72 tarjetas dominadas</div>
+        </div>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+
+    <div class="offcanvas-body p-0">
+      <div class="px-3 pt-3 pb-1 text-uppercase small fw-bold text-muted">Inicio</div>
+      <div class="list-group list-group-flush">
+        <button type="button" class="list-group-item list-group-item-action nav-item-btn active" data-view="home">
+          🏠 Inicio y Plan Express
+        </button>
+      </div>
+
+      <div class="px-3 pt-3 pb-1 text-uppercase small fw-bold text-muted">Aprender</div>
+      <div class="list-group list-group-flush">
+        <button type="button" class="list-group-item list-group-item-action nav-item-btn" data-view="guide">
+          📘 Guía Rápida (7.A–7.E)
+        </button>
+        <button type="button" class="list-group-item list-group-item-action nav-item-btn" data-view="flashcards">
+          🧠 Aprender y Repasar (Tarjetas)
+        </button>
+        <button type="button" class="list-group-item list-group-item-action nav-item-btn" data-view="inversion">
+          ⚡ Entrenador 7.E (Inversión)
+        </button>
+      </div>
+
+      <div class="px-3 pt-3 pb-1 text-uppercase small fw-bold text-muted">Simulacro de Examen</div>
+      <div class="list-group list-group-flush pb-3">
+        <button type="button" class="list-group-item list-group-item-action nav-item-btn" data-view="part1">
+          1️⃣ Parte 1 · Texto (6 huecos / 8 opc.)
+        </button>
+        <button type="button" class="list-group-item list-group-item-action nav-item-btn" data-view="part2">
+          2️⃣ Parte 2 · Phrasal Verbs y Tiempos
+        </button>
+        <button type="button" class="list-group-item list-group-item-action nav-item-btn" data-view="part3">
+          3️⃣ Parte 3 · Párrafo (4 opciones A–D)
+        </button>
+        <button type="button" class="list-group-item list-group-item-action nav-item-btn" data-view="part4">
+          4️⃣ Parte 4 · Palabras Pequeñas
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer Derecho (Herramientas secundarias: Buscador, Reloj y Guardado) -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="toolsDrawer" aria-labelledby="toolsDrawerLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title fw-bold text-pm" id="toolsDrawerLabel">📚 Ayuda y Herramientas</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-3">
+      <div class="card border shadow-none bg-light">
+        <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+          <div class="form-check form-switch m-0">
+            <input class="form-check-input" type="checkbox" role="switch" id="timerToggle" />
+            <label class="form-check-label small fw-semibold" for="timerToggle">Reloj opcional</label>
+          </div>
+          <div class="d-flex align-items-center gap-1">
+            <span id="timerDisplay" class="badge text-bg-secondary font-monospace hidden">00:00</span>
+            <button id="timerResetBtn" type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 hidden" title="Reiniciar reloj">↺</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center justify-content-between px-1">
+        <span class="small text-muted">Estado de progreso:</span>
+        <span id="saveStatus" class="badge text-bg-light border text-dark">Listo</span>
+      </div>
+
+      <div class="alert alert-warning py-2 px-3 small mb-0">
+        <strong>Tip para el examen:</strong> Si dudas más de 20 segundos en un espacio, márcalo con <strong>⚑ Duda</strong> y sigue avanzando para no perder tiempo.
+      </div>
+
+      <div>
+        <label for="dictSearch" class="form-label fw-semibold small text-pm mb-1">Diccionario rápido (inglés o español)</label>
+        <input type="text" id="dictSearch" class="form-control form-control-sm" placeholder="Ej. take over, filtración, no sooner..." />
+        <div id="dictResults" class="d-grid gap-2 mt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor único enfocado -->
+  <main class="container py-4 app-main">
+    <section id="view-home" class="view active"></section>
+    <section id="view-guide" class="view"></section>
+    <section id="view-flashcards" class="view"></section>
+    <section id="view-inversion" class="view"></section>
+    <section id="view-part1" class="view"></section>
+    <section id="view-part2" class="view"></section>
+    <section id="view-part3" class="view"></section>
+    <section id="view-part4" class="view"></section>
+  </main>
+
+  <!-- Tooltip flotante Duolingo -->
+  <div id="duoTooltip" class="duo-tooltip hidden" role="tooltip">
+    <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+      <span class="duo-tip-word" id="duoTipWord"></span>
+      <span class="duo-tip-cat" id="duoTipCat"></span>
+    </div>
+    <div class="duo-tip-es" id="duoTipEs"></div>
+    <div class="duo-tip-note" id="duoTipNote"></div>
+    <button type="button" id="duoTipSpeak" class="duo-speak-btn">🔊 Escuchar</button>
+  </div>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

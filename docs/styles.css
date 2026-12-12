@@ -1,0 +1,349 @@
+:root {
+  --pm-primary: #1e4380;
+  --pm-primary-soft: #eef4fc;
+  --pm-accent: #d97706;
+  --pm-success: #059669;
+  --pm-error: #dc2626;
+}
+
+html {
+  scroll-padding-top: 76px;
+}
+
+body.bg-app {
+  background: #f5f7fb;
+  color: #1e293b;
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.text-pm {
+  color: var(--pm-primary) !important;
+}
+
+.btn-pm {
+  background-color: var(--pm-primary);
+  border-color: var(--pm-primary);
+  color: #ffffff;
+}
+
+.btn-pm:hover {
+  background-color: #163567;
+  border-color: #163567;
+  color: #ffffff;
+}
+
+.app-bar {
+  min-height: 56px;
+  z-index: 1030;
+}
+
+.app-main {
+  max-width: 960px;
+}
+
+/* 4 círculos Paul Müller */
+.brand-dots {
+  display: inline-flex;
+  align-items: center;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-left: -3px;
+  opacity: 0.92;
+}
+.dot:first-child { margin-left: 0; }
+.d1 { background: #e67e22; }
+.d2 { background: #94a3b8; }
+.d3 { background: #2b579a; }
+.d4 { background: #eab308; }
+
+/* Drawer activo */
+.nav-item-btn {
+  font-size: 0.94rem;
+  font-weight: 500;
+  padding: 0.72rem 1rem;
+  border-left: 3px solid transparent;
+}
+
+.nav-item-btn.active {
+  background-color: var(--pm-primary-soft);
+  color: var(--pm-primary);
+  font-weight: 700;
+  border-left-color: var(--pm-primary);
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+  animation: fadeIn 0.16s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Modo Duolingo */
+body.duo-on .duo-word {
+  border-bottom: 2px dotted #94a3b8;
+  cursor: help;
+  border-radius: 3px;
+  padding: 0 1px;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+body.duo-on .duo-word:hover {
+  background: #fef3c7;
+  border-bottom-color: var(--pm-accent);
+}
+
+body:not(.duo-on) .duo-word {
+  border-bottom: none;
+  cursor: inherit;
+}
+
+.duo-tooltip {
+  position: fixed;
+  z-index: 1085;
+  width: 270px;
+  max-width: calc(100vw - 24px);
+  background: #1e293b;
+  color: #f8fafc;
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.3);
+  font-size: 0.88rem;
+}
+
+.duo-tip-word {
+  font-weight: 700;
+  color: #fde68a;
+  font-size: 0.95rem;
+}
+
+.duo-tip-cat {
+  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: #cbd5e1;
+}
+
+.duo-tip-es {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.duo-tip-note {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+}
+
+.duo-speak-btn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 0.78rem;
+  padding: 3px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.duo-speak-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Lectura y huecos */
+.reading-box {
+  background: #fcfdff;
+  border: 1px solid #dee2e6;
+  border-radius: 12px;
+  padding: 18px 20px;
+  font-size: 1.03rem;
+  line-height: 2.15;
+}
+
+.reading-box p:last-child {
+  margin-bottom: 0;
+}
+
+.blank-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 125px;
+  padding: 1px 9px;
+  margin: 2px 3px;
+  border: 2px dashed #94a3b8;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: var(--pm-primary);
+  font-weight: 700;
+  font-size: 0.94rem;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+
+.blank-slot.active {
+  border-color: var(--pm-primary);
+  border-style: solid;
+  background: var(--pm-primary-soft);
+  box-shadow: 0 0 0 3px rgba(30, 67, 128, 0.15);
+}
+
+.blank-slot.filled {
+  border-style: solid;
+  border-color: #60a5fa;
+  background: #eff6ff;
+}
+
+.blank-slot.flagged {
+  box-shadow: 0 0 0 2px #f59e0b;
+}
+
+.blank-slot.correct {
+  border-color: var(--pm-success);
+  background: #ecfdf5;
+  color: var(--pm-success);
+}
+
+.blank-slot.wrong {
+  border-color: var(--pm-error);
+  background: #fef2f2;
+  color: var(--pm-error);
+}
+
+.bank-chip {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  padding: 6px 13px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.91rem;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+
+.bank-chip:hover:not(:disabled) {
+  border-color: var(--pm-primary);
+  background: var(--pm-primary-soft);
+}
+
+.bank-chip.used {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+/* Inputs inline */
+.inline-input {
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 3px 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--pm-primary);
+  width: 155px;
+  max-width: 100%;
+  background: #ffffff;
+}
+
+.inline-input.short {
+  width: 105px;
+}
+
+.inline-input:focus {
+  outline: none;
+  border-color: var(--pm-primary);
+  box-shadow: 0 0 0 3px rgba(30, 67, 128, 0.14);
+}
+
+.inline-input.correct {
+  border-color: var(--pm-success);
+  background: #ecfdf5;
+  color: var(--pm-success);
+}
+
+.inline-input.wrong {
+  border-color: var(--pm-error);
+  background: #fef2f2;
+  color: var(--pm-error);
+}
+
+/* Tarjeta Flashcard */
+.flashcard {
+  border: 2px solid #cbd5e1;
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 28px 22px;
+  min-height: 225px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.flashcard:hover {
+  border-color: var(--pm-primary);
+}
+
+/* Indicadores numerados 1..8 (Partes 2 y 3) */
+.step-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.step-dot.filled {
+  background: #eff6ff;
+  border-color: #60a5fa;
+  color: var(--pm-primary);
+}
+
+.step-dot.flagged {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+}
+
+.step-dot.correct {
+  background: #ecfdf5;
+  border-color: var(--pm-success);
+  color: var(--pm-success);
+}
+
+.step-dot.wrong {
+  background: #fef2f2;
+  border-color: var(--pm-error);
+  color: var(--pm-error);
+}
+
+.step-dot.active {
+  background: var(--pm-primary);
+  border-color: var(--pm-primary);
+  color: #ffffff;
+}
