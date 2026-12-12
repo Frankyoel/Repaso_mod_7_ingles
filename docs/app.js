@@ -1,4 +1,4 @@
-// Lógica interactiva — Módulo 7 (Bootstrap 5 + Drawers estilo Flutter, offline)
+// Lógica interactiva — Módulo 7 (Estilo visual Duolingo + Drawers Bootstrap 5, offline)
 
 (function () {
   "use strict";
@@ -28,6 +28,7 @@
     fc: {
       deck: "ALL",
       queue: [],
+      totalInDeck: 0,
       flipped: false,
       sessionDone: 0
     },
@@ -336,15 +337,13 @@
       resultsBox.innerHTML = filtered.map((k) => {
         const item = window.DUO_DICT[k];
         return `
-          <div class="card border shadow-none bg-light">
-            <div class="card-body p-2">
-              <div class="d-flex justify-content-between align-items-center gap-1">
-                <strong class="text-pm small">${escapeHtml(k)}</strong>
-                <span class="badge text-bg-secondary" style="font-size:0.68rem;">${escapeHtml(item.cat)}</span>
-              </div>
-              <div class="fw-bold small mt-1">${escapeHtml(item.es)}</div>
-              ${item.tip ? `<div class="text-muted" style="font-size:0.76rem;">${escapeHtml(item.tip)}</div>` : ""}
+          <div class="duo-subcard p-2 px-3 bg-white">
+            <div class="d-flex justify-content-between align-items-center gap-1">
+              <strong class="text-duo-blue small">${escapeHtml(k)}</strong>
+              <span class="duo-pill gold" style="font-size:0.68rem;padding:1px 7px;">${escapeHtml(item.cat)}</span>
             </div>
+            <div class="fw-bold text-duo-green small mt-1">${escapeHtml(item.es)}</div>
+            ${item.tip ? `<div class="text-muted" style="font-size:0.76rem;">${escapeHtml(item.tip)}</div>` : ""}
           </div>
         `;
       }).join("");
@@ -393,7 +392,7 @@
     }
   }
 
-  // === VIEW 1: HOME (CLEAN & FOCUSED) ===
+  // === VIEW 1: HOME ===
   function renderHome() {
     const el = document.getElementById("view-home");
     const totalFc = window.FLASHCARDS.length;
@@ -403,94 +402,93 @@
     const pct = totalFc ? Math.round((masteredCount / totalFc) * 100) : 0;
 
     el.innerHTML = `
-      <div class="card border-0 shadow-sm mb-3">
-        <div class="card-body p-4">
-          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
-            <div>
-              <span class="badge text-bg-primary mb-2">Tu progreso general</span>
-              <h2 class="h4 fw-bold text-pm mb-1">Enfócate en un paso a la vez</h2>
-            </div>
-            <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="offcanvas" data-bs-target="#navDrawer">
-              ☰ Cambiar de sección
-            </button>
+      <div class="duo-card p-3 p-md-4 mb-3">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+          <div>
+            <span class="duo-pill green mb-2">🔥 Tu avance de hoy</span>
+            <h2 class="h4 fw-bold text-duo-ink mb-1">Enfócate en un paso a la vez</h2>
           </div>
-          <p class="text-muted small mb-3">
-            Usa el switch <strong>Duolingo ES</strong> arriba si quieres ver traducciones al pasar el cursor, y abre <strong>📚 Ayuda</strong> cuando necesites buscar una palabra o activar el reloj.
-          </p>
+          <button type="button" class="btn-duo btn-duo-outline btn-sm" data-bs-toggle="offcanvas" data-bs-target="#navDrawer">
+            ☰ Secciones
+          </button>
+        </div>
+        <p class="text-muted small mb-3">
+          Con <strong>Duolingo ES</strong> activo arriba, pasa el cursor sobre cualquier palabra subrayada para ver su traducción y escucharla. Abre <strong>📚 Ayuda</strong> si buscas una palabra o quieres encender el reloj.
+        </p>
 
-          <div class="d-flex justify-content-between small fw-semibold mb-1">
-            <span>Tarjetas dominadas</span>
-            <span>${masteredCount} / ${totalFc} (${pct}%)</span>
-          </div>
-          <div class="progress mb-3" style="height: 10px;">
-            <div class="progress-bar bg-success" role="progressbar" style="width: ${pct}%;"></div>
-          </div>
+        <div class="d-flex justify-content-between small fw-bold mb-1">
+          <span class="text-duo-green">Meta de vocabulario</span>
+          <span>${masteredCount} / ${totalFc} (${pct}%)</span>
+        </div>
+        <div class="duo-progress mb-3">
+          <div class="duo-progress-bar" style="width: ${pct}%;"></div>
+        </div>
 
-          <div class="row g-2 text-center">
-            <div class="col-4">
-              <div class="border rounded-3 bg-light p-2">
-                <div class="fs-5 fw-bold text-pm">${masteredCount}</div>
-                <div class="small text-muted">Dominadas</div>
-              </div>
+        <div class="row g-2 text-center">
+          <div class="col-4">
+            <div class="duo-subcard p-2 bg-white">
+              <div class="fs-5 fw-bold text-duo-green">${masteredCount}</div>
+              <div class="small fw-semibold text-muted">Dominadas</div>
             </div>
-            <div class="col-4">
-              <div class="border rounded-3 bg-light p-2">
-                <div class="fs-5 fw-bold text-warning">${failedCount}</div>
-                <div class="small text-muted">Por reforzar</div>
-              </div>
+          </div>
+          <div class="col-4">
+            <div class="duo-subcard p-2 bg-white">
+              <div class="fs-5 fw-bold" style="color:var(--duo-orange);">${failedCount}</div>
+              <div class="small fw-semibold text-muted">Por reforzar</div>
             </div>
-            <div class="col-4">
-              <div class="border rounded-3 bg-light p-2">
-                <div class="fs-5 fw-bold text-success">${completedSims}</div>
-                <div class="small text-muted">Simulacros</div>
-              </div>
+          </div>
+          <div class="col-4">
+            <div class="duo-subcard p-2 bg-white">
+              <div class="fs-5 fw-bold text-duo-blue">${completedSims}</div>
+              <div class="small fw-semibold text-muted">Simulacros</div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="card border-0 shadow-sm">
-        <div class="card-body p-4">
-          <span class="badge text-bg-warning mb-2">Plan Express para Hoy (30–40 min)</span>
-          <h3 class="h5 fw-bold text-pm mb-3">Ruta recomendada sin saturarte</h3>
+      <div class="duo-card p-3 p-md-4">
+        <span class="duo-pill gold mb-2">⭐ Plan Express (30–40 min)</span>
+        <h3 class="h5 fw-bold text-duo-ink mb-3">Ruta recomendada para tu examen</h3>
 
-          <div class="list-group">
-            <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2 py-3">
-              <div>
-                <div class="fw-bold text-pm">1. Guía Rápida (10 min)</div>
-                <div class="small text-muted">Repasa 1 bloque a la vez de 7.A, 7.B, 7.C y las reglas clave de 7.E.</div>
-              </div>
-              <button class="btn btn-pm btn-sm" data-goto="guide">Empezar →</button>
+        <div class="d-grid gap-2">
+          <div class="duo-subcard bg-white p-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+              <div class="fw-bold text-duo-ink">1. Guía Rápida (10 min)</div>
+              <div class="small text-muted">Lee 1 bloque a la vez de 7.A, 7.B, 7.C y 7.E.</div>
             </div>
-            <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2 py-3">
-              <div>
-                <div class="fw-bold text-pm">2. Aprender y Repasar + Entrenador 7.E (10 min)</div>
-                <div class="small text-muted">Fija vocabulario con tarjetas inteligentes y practica inversión paso a paso.</div>
-              </div>
-              <div class="d-flex gap-2">
-                <button class="btn btn-outline-primary btn-sm" data-goto="flashcards">Tarjetas</button>
-                <button class="btn btn-outline-primary btn-sm" data-goto="inversion">7.E</button>
-              </div>
+            <button class="btn-duo btn-duo-green btn-sm" data-goto="guide">Empezar →</button>
+          </div>
+
+          <div class="duo-subcard bg-white p-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+              <div class="fw-bold text-duo-ink">2. Aprender y Repasar + 7.E (10 min)</div>
+              <div class="small text-muted">Tarjetas con repetición automática y práctica de inversión.</div>
             </div>
-            <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2 py-3">
-              <div>
-                <div class="fw-bold text-pm">3. Simulacro Partes 1 y 3 (10 min)</div>
-                <div class="small text-muted">Texto largo (6 huecos / 8 opciones) y párrafo con opciones A–D enfocadas.</div>
-              </div>
-              <div class="d-flex gap-2">
-                <button class="btn btn-outline-primary btn-sm" data-goto="part1">Parte 1</button>
-                <button class="btn btn-outline-primary btn-sm" data-goto="part3">Parte 3</button>
-              </div>
+            <div class="d-flex gap-2">
+              <button class="btn-duo btn-duo-blue btn-sm" data-goto="flashcards">Tarjetas</button>
+              <button class="btn-duo btn-duo-outline btn-sm" data-goto="inversion">7.E</button>
             </div>
-            <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2 py-3">
-              <div>
-                <div class="fw-bold text-pm">4. Simulacro Partes 2 y 4 (10 min)</div>
-                <div class="small text-muted">Phrasal verbs 1 a la vez + palabras pequeñas y conectores.</div>
-              </div>
-              <div class="d-flex gap-2">
-                <button class="btn btn-outline-primary btn-sm" data-goto="part2">Parte 2</button>
-                <button class="btn btn-outline-primary btn-sm" data-goto="part4">Parte 4</button>
-              </div>
+          </div>
+
+          <div class="duo-subcard bg-white p-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+              <div class="fw-bold text-duo-ink">3. Simulacro Partes 1 y 3 (10 min)</div>
+              <div class="small text-muted">Texto largo (6/8) y párrafo con opciones A–D enfocadas.</div>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn-duo btn-duo-outline btn-sm" data-goto="part1">Parte 1</button>
+              <button class="btn-duo btn-duo-outline btn-sm" data-goto="part3">Parte 3</button>
+            </div>
+          </div>
+
+          <div class="duo-subcard bg-white p-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+              <div class="fw-bold text-duo-ink">4. Simulacro Partes 2 y 4 (10 min)</div>
+              <div class="small text-muted">Phrasal verbs 1 a la vez y conectores/palabras pequeñas.</div>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn-duo btn-duo-outline btn-sm" data-goto="part2">Parte 2</button>
+              <button class="btn-duo btn-duo-outline btn-sm" data-goto="part4">Parte 4</button>
             </div>
           </div>
         </div>
@@ -502,7 +500,7 @@
     });
   }
 
-  // === VIEW 2: GUIDE (ACCORDION, 1 BLOCK OPEN AT A TIME) ===
+  // === VIEW 2: GUIDE ===
   function renderGuide() {
     const el = document.getElementById("view-guide");
     const sheet = window.CHEAT_SHEETS.find((s) => s.id === state.guideTab) || window.CHEAT_SHEETS[0];
@@ -524,8 +522,8 @@
           <div class="row g-2">
             ${b.items.map((it) => `
               <div class="col-md-6">
-                <div class="border rounded-3 bg-light p-3 h-100">
-                  <div class="fw-bold text-pm small mb-1">${escapeHtml(it.label)}</div>
+                <div class="duo-subcard bg-white p-3 h-100">
+                  <div class="fw-bold text-duo-blue small mb-1">${escapeHtml(it.label)}</div>
                   <div class="small">${renderDuoText(it.text)}</div>
                 </div>
               </div>
@@ -540,8 +538,8 @@
         `;
       } else {
         innerHtml = b.rows.map((r) => `
-          <div class="border rounded-3 bg-light p-2 px-3 mb-2">
-            <div class="fw-semibold text-pm small">${renderDuoText(r.en)}</div>
+          <div class="duo-subcard bg-white p-2 px-3 mb-2">
+            <div class="fw-bold text-duo-blue small">${renderDuoText(r.en)}</div>
             <div class="small text-muted">${escapeHtml(r.es)}</div>
           </div>
         `).join("");
@@ -550,7 +548,7 @@
       return `
         <div class="accordion-item">
           <h2 class="accordion-header">
-            <button class="accordion-button ${isFirst ? "" : "collapsed"} fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#${collapseId}" aria-expanded="${isFirst}">
+            <button class="accordion-button ${isFirst ? "" : "collapsed"} fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#${collapseId}" aria-expanded="${isFirst}">
               ${escapeHtml(b.heading)}
             </button>
           </h2>
@@ -562,20 +560,18 @@
     }).join("");
 
     el.innerHTML = `
-      <div class="card border-0 shadow-sm mb-3">
-        <div class="card-body p-3 p-md-4">
-          <ul class="nav nav-pills gap-2 mb-3">${pillsHtml}</ul>
-          <span class="badge text-bg-light border text-pm mb-2">${escapeHtml(sheet.badge)}</span>
-          <h2 class="h4 fw-bold text-pm mb-1">${escapeHtml(sheet.title)}</h2>
-          <p class="text-muted small mb-0">${escapeHtml(sheet.summary)}</p>
-        </div>
+      <div class="duo-card p-3 p-md-4 mb-3">
+        <ul class="nav nav-pills gap-2 mb-3">${pillsHtml}</ul>
+        <span class="duo-pill mb-2">${escapeHtml(sheet.badge)}</span>
+        <h2 class="h4 fw-bold text-duo-ink mb-1">${escapeHtml(sheet.title)}</h2>
+        <p class="text-muted small mb-0">${escapeHtml(sheet.summary)}</p>
       </div>
 
-      <div class="accordion shadow-sm" id="guideAccordion">${accItemsHtml}</div>
+      <div class="accordion" id="guideAccordion">${accItemsHtml}</div>
 
       ${state.guideTab === "7E" ? `
         <div class="d-flex justify-content-end mt-3">
-          <button type="button" class="btn btn-pm" id="goInvTrainerBtn">⚡ Practicar estos ejercicios en Entrenador 7.E →</button>
+          <button type="button" class="btn-duo btn-duo-green" id="goInvTrainerBtn">⚡ Practicar en Entrenador 7.E →</button>
         </div>
       ` : ""}
     `;
@@ -593,7 +589,7 @@
     }
   }
 
-  // === VIEW 3: INVERSION TRAINER (SEPARATED FROM GUIDE, 1 BLOCK AT A TIME) ===
+  // === VIEW 3: INVERSION TRAINER ===
   function renderInversionView() {
     const el = document.getElementById("view-inversion");
     const d = window.INVERSION_DRILLS;
@@ -612,29 +608,27 @@
             const sel = state.invAnswers[item.id];
             const chk = state.invChecked[item.id];
             return `
-              <div class="card border ${chk === true ? "border-success bg-success-subtle" : chk === false ? "border-danger bg-danger-subtle" : ""}">
-                <div class="card-body p-3">
-                  <div class="fw-semibold mb-2">${idx + 1}. ${escapeHtml(item.q)}</div>
-                  <div class="row g-2">
-                    <div class="col-md-6">
-                      <button type="button" class="btn w-100 text-start ${sel === "a" ? "btn-pm" : "btn-outline-secondary"} ${chk !== undefined && item.ans === "a" ? "border-success border-2" : ""}" data-invc="${item.id}" data-val="a">
-                        <strong>A)</strong> ${escapeHtml(item.a)}
-                      </button>
-                    </div>
-                    <div class="col-md-6">
-                      <button type="button" class="btn w-100 text-start ${sel === "b" ? "btn-pm" : "btn-outline-secondary"} ${chk !== undefined && item.ans === "b" ? "border-success border-2" : ""}" data-invc="${item.id}" data-val="b">
-                        <strong>B)</strong> ${escapeHtml(item.b)}
-                      </button>
-                    </div>
+              <div class="duo-subcard bg-white p-3 ${chk === true ? "border-success" : chk === false ? "border-danger" : ""}">
+                <div class="fw-bold mb-2">${idx + 1}. ${escapeHtml(item.q)}</div>
+                <div class="row g-2">
+                  <div class="col-md-6">
+                    <button type="button" class="btn-duo w-100 text-start ${sel === "a" ? "btn-duo-blue" : "btn-duo-outline"}" data-invc="${item.id}" data-val="a">
+                      <strong>A)</strong> ${escapeHtml(item.a)}
+                    </button>
                   </div>
-                  ${chk !== undefined ? `<div class="small mt-2 fw-semibold ${chk ? "text-success" : "text-danger"}">${chk ? "✓ ¡Correcto! " : "✗ Revisa: "}${escapeHtml(item.exp)}</div>` : ""}
+                  <div class="col-md-6">
+                    <button type="button" class="btn-duo w-100 text-start ${sel === "b" ? "btn-duo-blue" : "btn-duo-outline"}" data-invc="${item.id}" data-val="b">
+                      <strong>B)</strong> ${escapeHtml(item.b)}
+                    </button>
+                  </div>
                 </div>
+                ${chk !== undefined ? `<div class="small mt-2 fw-bold ${chk ? "text-duo-green" : "text-danger"}">${chk ? "✓ ¡Correcto! " : `✗ Correcta: ${item.ans.toUpperCase()}) — `}${escapeHtml(item.exp)}</div>` : ""}
               </div>
             `;
           }).join("")}
         </div>
         <div class="mt-3">
-          <button type="button" class="btn btn-pm" id="checkInvChoose">Corregir Bloque A</button>
+          <button type="button" class="btn-duo btn-duo-green" id="checkInvChoose">Comprobar Bloque A</button>
         </div>
       `;
     } else if (state.invTab === "B") {
@@ -644,18 +638,16 @@
             const val = state.invAnswers[item.id] || "";
             const chk = state.invChecked[item.id];
             return `
-              <div class="card border ${chk === true ? "border-success" : chk === false ? "border-danger" : ""}">
-                <div class="card-body p-3">
-                  <div class="mb-2"><strong>${idx + 1}.</strong> <span class="text-danger text-decoration-line-through">${escapeHtml(item.wrong)}</span></div>
-                  <input type="text" class="form-control ${chk === true ? "is-valid" : chk === false ? "is-invalid" : ""}" data-invinp="${item.id}" value="${escapeHtml(val)}" placeholder="Escribe la oración corregida..." />
-                  ${chk !== undefined ? `<div class="small mt-2 ${chk ? "text-success" : "text-danger"}">${chk ? "¡Perfecto! " : `Correcta: "${escapeHtml(item.answer)}" — `}${escapeHtml(item.exp)}</div>` : ""}
-                </div>
+              <div class="duo-subcard bg-white p-3 ${chk === true ? "border-success" : chk === false ? "border-danger" : ""}">
+                <div class="mb-2"><strong>${idx + 1}.</strong> <span class="text-danger text-decoration-line-through fw-semibold">${escapeHtml(item.wrong)}</span></div>
+                <input type="text" class="form-control border-2 rounded-3 ${chk === true ? "is-valid" : chk === false ? "is-invalid" : ""}" data-invinp="${item.id}" value="${escapeHtml(val)}" placeholder="Escribe la oración corregida..." />
+                ${chk !== undefined ? `<div class="small mt-2 fw-bold ${chk ? "text-duo-green" : "text-danger"}">${chk ? "✓ ¡Perfecto! " : `✗ Correcta: "${escapeHtml(item.answer)}" — `}${escapeHtml(item.exp)}</div>` : ""}
               </div>
             `;
           }).join("")}
         </div>
         <div class="mt-3">
-          <button type="button" class="btn btn-pm" id="checkInvCorrect">Corregir Bloque B</button>
+          <button type="button" class="btn-duo btn-duo-green" id="checkInvCorrect">Comprobar Bloque B</button>
         </div>
       `;
     } else {
@@ -665,37 +657,33 @@
             const val = state.invAnswers[item.id] || "";
             const chk = state.invChecked[item.id];
             return `
-              <div class="card border ${chk === true ? "border-success" : chk === false ? "border-danger" : ""}">
-                <div class="card-body p-3">
-                  <div class="fw-semibold">${idx + 1}. ${escapeHtml(item.prompt)}</div>
-                  <div class="small text-muted mb-2">Pista: ${escapeHtml(item.clue)}</div>
-                  <input type="text" class="form-control ${chk === true ? "is-valid" : chk === false ? "is-invalid" : ""}" data-invinp="${item.id}" value="${escapeHtml(val)}" placeholder="Escribe la transformación invertida..." />
-                  ${chk !== undefined ? `<div class="small mt-2 ${chk ? "text-success" : "text-danger"}">${chk ? "¡Excelente! " : `Modelo: "${escapeHtml(item.accept[0])}" — `}${escapeHtml(item.exp)}</div>` : ""}
-                </div>
+              <div class="duo-subcard bg-white p-3 ${chk === true ? "border-success" : chk === false ? "border-danger" : ""}">
+                <div class="fw-bold">${idx + 1}. ${escapeHtml(item.prompt)}</div>
+                <div class="small text-muted mb-2">Pista: ${escapeHtml(item.clue)}</div>
+                <input type="text" class="form-control border-2 rounded-3 ${chk === true ? "is-valid" : chk === false ? "is-invalid" : ""}" data-invinp="${item.id}" value="${escapeHtml(val)}" placeholder="Escribe la transformación invertida..." />
+                ${chk !== undefined ? `<div class="small mt-2 fw-bold ${chk ? "text-duo-green" : "text-danger"}">${chk ? "✓ ¡Excelente! " : `✗ Modelo: "${escapeHtml(item.accept[0])}" — `}${escapeHtml(item.exp)}</div>` : ""}
               </div>
             `;
           }).join("")}
         </div>
         <div class="mt-3">
-          <button type="button" class="btn btn-pm" id="checkInvRewrite">Corregir Bloque C</button>
+          <button type="button" class="btn-duo btn-duo-green" id="checkInvRewrite">Comprobar Bloque C</button>
         </div>
       `;
     }
 
     el.innerHTML = `
-      <div class="card border-0 shadow-sm">
-        <div class="card-body p-3 p-md-4">
-          <span class="badge text-bg-warning mb-2">Unit 7.E · Práctica enfocada por bloques</span>
-          <h2 class="h4 fw-bold text-pm mb-3">Entrenador de Inversión</h2>
-          <ul class="nav nav-pills gap-2 mb-4">
-            ${tabs.map((t) => `
-              <li class="nav-item">
-                <button type="button" class="nav-link ${state.invTab === t.id ? "active" : ""}" data-invtab="${t.id}">${escapeHtml(t.label)}</button>
-              </li>
-            `).join("")}
-          </ul>
-          ${bodyHtml}
-        </div>
+      <div class="duo-card p-3 p-md-4">
+        <span class="duo-pill gold mb-2">⚡ Unit 7.E · Un bloque a la vez</span>
+        <h2 class="h4 fw-bold text-duo-ink mb-3">Entrenador de Inversión</h2>
+        <ul class="nav nav-pills gap-2 mb-4">
+          ${tabs.map((t) => `
+            <li class="nav-item">
+              <button type="button" class="nav-link ${state.invTab === t.id ? "active" : ""}" data-invtab="${t.id}">${escapeHtml(t.label)}</button>
+            </li>
+          `).join("")}
+        </ul>
+        ${bodyHtml}
       </div>
     `;
 
@@ -746,7 +734,7 @@
     }
   }
 
-  // === VIEW 4: FLASHCARDS (CLEAN DECK SELECTOR + SINGLE CARD) ===
+  // === VIEW 4: FLASHCARDS ===
   function buildFcQueue(deck) {
     let list = window.FLASHCARDS.slice();
     if (deck === "FAILED") {
@@ -760,6 +748,7 @@
       return ma - mb;
     });
     state.fc.queue = list.map((c) => c.id);
+    state.fc.totalInDeck = list.length;
     state.fc.flipped = false;
   }
 
@@ -782,56 +771,63 @@
 
     const currentId = state.fc.queue[0];
     const card = window.FLASHCARDS.find((c) => c.id === currentId);
+    const total = Math.max(1, state.fc.totalInDeck || state.fc.queue.length);
+    const done = Math.min(total, Math.max(0, total - state.fc.queue.length));
+    const pct = Math.round((done / total) * 100);
 
     el.innerHTML = `
-      <div class="card border-0 shadow-sm mb-3">
-        <div class="card-body p-3 p-md-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <div class="duo-card p-3 p-md-4 mb-3">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
           <div>
-            <span class="badge text-bg-success mb-1">Repetición Espaciada</span>
-            <h2 class="h5 fw-bold text-pm mb-0">Aprender y Repasar</h2>
+            <span class="duo-pill green mb-1">🧠 Repetición Inteligente</span>
+            <h2 class="h5 fw-bold text-duo-ink mb-0">Aprender y Repasar</h2>
           </div>
           <div class="d-flex align-items-center gap-2">
-            <label for="fcDeckSelect" class="small fw-semibold text-muted text-nowrap">Mazo:</label>
-            <select id="fcDeckSelect" class="form-select form-select-sm" style="min-width: 210px;">
+            <label for="fcDeckSelect" class="small fw-bold text-muted text-nowrap">Mazo:</label>
+            <select id="fcDeckSelect" class="form-select form-select-sm border-2 rounded-3" style="min-width: 210px;">
               ${decks.map((d) => `<option value="${d.id}" ${state.fc.deck === d.id ? "selected" : ""}>${escapeHtml(d.label)}</option>`).join("")}
             </select>
           </div>
         </div>
+        <div class="duo-progress">
+          <div class="duo-progress-bar" style="width: ${pct}%;"></div>
+        </div>
       </div>
 
       ${!card ? `
-        <div class="card border-0 shadow-sm text-center p-5">
-          <h3 class="h4 fw-bold text-success">¡Mazo completado!</h3>
+        <div class="duo-card text-center p-5">
+          <div class="fs-1 mb-2">🎉</div>
+          <h3 class="h4 fw-bold text-duo-green">¡Mazo completado!</h3>
           <p class="text-muted">No quedan tarjetas pendientes en este filtro.</p>
           <div>
-            <button type="button" class="btn btn-pm" id="fcRestartBtn">Volver a repasar este mazo</button>
+            <button type="button" class="btn-duo btn-duo-green" id="fcRestartBtn">Volver a repasar este mazo</button>
           </div>
         </div>
       ` : `
         <div class="mx-auto" style="max-width: 620px;">
           <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="badge text-bg-light border text-pm">${escapeHtml(card.deck)} · Quedan ${state.fc.queue.length} en cola</span>
-            <button type="button" class="btn btn-outline-secondary btn-sm" id="fcSpeakBtn">🔊 Escuchar</button>
+            <span class="duo-pill">${escapeHtml(card.deck)} · Quedan ${state.fc.queue.length}</span>
+            <button type="button" class="btn-duo btn-duo-outline btn-sm" id="fcSpeakBtn">🔊 Escuchar</button>
           </div>
 
-          <div class="flashcard shadow-sm" id="fcCard">
-            <div class="fs-2 fw-bold text-pm mb-2">${escapeHtml(card.term)}</div>
-            <div class="fs-6 text-dark" style="max-width: 500px;">${renderDuoText(card.context)}</div>
+          <div class="flashcard" id="fcCard">
+            <div class="fs-2 fw-bold text-duo-blue mb-2">${escapeHtml(card.term)}</div>
+            <div class="fs-6 text-duo-ink" style="max-width: 500px;">${renderDuoText(card.context)}</div>
             ${!state.fc.flipped ? `
-              <div class="small text-muted mt-4">👆 Toca la tarjeta para ver significado y pista</div>
+              <div class="small fw-semibold text-muted mt-4">👆 Toca la tarjeta para ver significado y pista</div>
             ` : `
               <div class="border-top w-100 mt-4 pt-3">
-                <div class="fs-4 fw-bold text-success mb-1">${escapeHtml(card.es)}</div>
-                <div class="small text-dark mb-2">${escapeHtml(card.def)}</div>
-                <span class="badge text-bg-warning text-wrap p-2">💡 ${escapeHtml(card.tip)}</span>
+                <div class="fs-4 fw-bold text-duo-green mb-1">${escapeHtml(card.es)}</div>
+                <div class="small text-duo-ink mb-2">${escapeHtml(card.def)}</div>
+                <span class="duo-pill gold">💡 ${escapeHtml(card.tip)}</span>
               </div>
             `}
           </div>
 
           <div class="d-flex justify-content-center flex-wrap gap-2 mt-3">
-            <button type="button" class="btn btn-outline-danger" id="fcAgainBtn">❌ No me la sé</button>
-            <button type="button" class="btn btn-outline-warning" id="fcAlmostBtn">🤔 Casi</button>
-            <button type="button" class="btn btn-success" id="fcKnowBtn">✅ ¡Dominada!</button>
+            <button type="button" class="btn-duo btn-duo-red" id="fcAgainBtn">❌ No me la sé</button>
+            <button type="button" class="btn-duo btn-duo-gold" id="fcAlmostBtn">🤔 Casi</button>
+            <button type="button" class="btn-duo btn-duo-green" id="fcKnowBtn">✅ ¡Dominada!</button>
           </div>
         </div>
       `}
@@ -938,53 +934,49 @@
     }).join("");
 
     el.innerHTML = `
-      <div class="card border-0 shadow-sm mb-3">
-        <div class="card-body p-3 p-md-4">
-          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-            <div>
-              <span class="badge text-bg-light border text-pm mb-1">${escapeHtml(sim.unit)} · 6 huecos / 8 opciones</span>
-              <h2 class="h5 fw-bold text-pm mb-0">${escapeHtml(sim.title)}</h2>
-            </div>
-            <select id="p1SimSelect" class="form-select form-select-sm" style="width: auto; min-width: 170px;">
-              ${window.EXAM_PART1.map((s, idx) => `<option value="${idx}" ${idx === state.p1Idx ? "selected" : ""}>${escapeHtml(s.title.split("·")[0].trim())}</option>`).join("")}
-            </select>
+      <div class="duo-card p-3 p-md-4 mb-3">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <div>
+            <span class="duo-pill mb-1">${escapeHtml(sim.unit)} · 6 huecos / 8 opciones</span>
+            <h2 class="h5 fw-bold text-duo-ink mb-0">${escapeHtml(sim.title)}</h2>
           </div>
-
-          <div class="reading-box mb-3">${textHtml}</div>
-
-          <div class="card bg-light border">
-            <div class="card-body p-3">
-              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-                <span class="small text-muted">Espacio activo: <strong class="text-pm">(${escapeHtml(state.p1ActiveBlank)})</strong> — elige una de las 8 opciones:</span>
-                <button type="button" class="btn btn-outline-warning btn-sm" id="p1FlagBtn">⚑ ${flagMap[state.p1ActiveBlank] ? "Quitar duda" : `Marcar duda (${state.p1ActiveBlank})`}</button>
-              </div>
-              <div class="d-flex flex-wrap gap-2">${bankHtml}</div>
-            </div>
-          </div>
-
-          <div class="d-flex flex-wrap gap-2 mt-3">
-            <button type="button" class="btn btn-pm" id="p1CheckBtn">Corregir simulacro</button>
-            ${chkMap ? `<button type="button" class="btn btn-outline-warning" id="p1RetryErrBtn">Reintentar solo errores</button>` : ""}
-            <button type="button" class="btn btn-outline-secondary" id="p1ResetBtn">Reiniciar</button>
-          </div>
-
-          ${chkMap ? `
-            <div class="alert ${correctCount === totalBlanks ? "alert-success" : "alert-warning"} mt-3 mb-2 fw-bold">
-              Resultado: ${correctCount} / ${totalBlanks} correctas
-            </div>
-            <div class="d-grid gap-2">
-              ${Object.keys(sim.answers).map((k) => {
-                const ok = chkMap[k];
-                return `
-                  <div class="alert ${ok ? "alert-success" : "alert-danger"} py-2 px-3 mb-0 small">
-                    <strong>(${k}) ${ok ? "✓" : "✗"}</strong> Tu respuesta: <em>${escapeHtml(ansMap[k] || "vacío")}</em> ·
-                    Correcta: <strong>${escapeHtml(sim.answers[k])}</strong> — ${escapeHtml(sim.explanations[k])}
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          ` : ""}
+          <select id="p1SimSelect" class="form-select form-select-sm border-2 rounded-3" style="width: auto; min-width: 170px;">
+            ${window.EXAM_PART1.map((s, idx) => `<option value="${idx}" ${idx === state.p1Idx ? "selected" : ""}>${escapeHtml(s.title.split("·")[0].trim())}</option>`).join("")}
+          </select>
         </div>
+
+        <div class="reading-box mb-3">${textHtml}</div>
+
+        <div class="duo-subcard p-3">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+            <span class="small fw-semibold text-muted">Espacio activo: <strong class="text-duo-blue">(${escapeHtml(state.p1ActiveBlank)})</strong> — toca una ficha:</span>
+            <button type="button" class="btn-duo btn-duo-gold btn-sm" id="p1FlagBtn">⚑ ${flagMap[state.p1ActiveBlank] ? "Quitar duda" : `Duda (${state.p1ActiveBlank})`}</button>
+          </div>
+          <div class="d-flex flex-wrap gap-2">${bankHtml}</div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <button type="button" class="btn-duo btn-duo-green" id="p1CheckBtn">Comprobar</button>
+          ${chkMap ? `<button type="button" class="btn-duo btn-duo-gold" id="p1RetryErrBtn">Reintentar errores</button>` : ""}
+          <button type="button" class="btn-duo btn-duo-outline" id="p1ResetBtn">Reiniciar</button>
+        </div>
+
+        ${chkMap ? `
+          <div class="alert ${correctCount === totalBlanks ? "alert-success" : "alert-warning"} rounded-4 border-2 mt-3 mb-2 fw-bold">
+            Resultado: ${correctCount} / ${totalBlanks} correctas
+          </div>
+          <div class="d-grid gap-2">
+            ${Object.keys(sim.answers).map((k) => {
+              const ok = chkMap[k];
+              return `
+                <div class="alert ${ok ? "alert-success" : "alert-danger"} rounded-3 py-2 px-3 mb-0 small">
+                  <strong>(${k}) ${ok ? "✓" : "✗"}</strong> Tu respuesta: <em>${escapeHtml(ansMap[k] || "vacío")}</em> ·
+                  Correcta: <strong>${escapeHtml(sim.answers[k])}</strong> — ${escapeHtml(sim.explanations[k])}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : ""}
       </div>
     `;
 
@@ -1063,7 +1055,7 @@
     });
   }
 
-  // === VIEW 6: PART 2 (PHRASAL VERBS — 1 BY 1 BY DEFAULT) ===
+  // === VIEW 6: PART 2 (PHRASAL VERBS — 1 BY 1) ===
   function renderPart2ItemCard(set, it, idx, ansMap, chkMap, flagMap, hintMap) {
     const val = ansMap[it.id] || "";
     const ok = chkMap ? chkMap[it.id] : undefined;
@@ -1071,43 +1063,41 @@
     const showHint = !!hintMap[it.id];
 
     return `
-      <div class="card border ${flagged ? "border-warning" : ""} ${ok === true ? "border-success" : ok === false ? "border-danger" : ""}">
-        <div class="card-body p-3 p-md-4">
-          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-            <div class="d-flex align-items-center flex-wrap gap-2">
-              <span class="badge text-bg-primary">Oración ${idx + 1} de ${set.items.length}</span>
-              ${state.p2MemoMode ? `<span class="badge text-bg-light border text-dark">${escapeHtml(it.tense)}</span>` : ""}
-              ${state.p2MemoMode ? `<span class="badge text-bg-light border text-pm">Base: ${escapeHtml(it.base)}</span>` : ""}
-            </div>
-            <div class="d-flex gap-2">
-              <button type="button" class="btn btn-outline-secondary btn-sm" data-p2hint="${it.id}">💡 Significado</button>
-              <button type="button" class="btn btn-outline-warning btn-sm" data-p2flag="${it.id}">⚑ ${flagged ? "Marcada" : "Duda"}</button>
-            </div>
+      <div class="duo-subcard bg-white p-3 p-md-4 ${flagged ? "border-warning" : ""} ${ok === true ? "border-success" : ok === false ? "border-danger" : ""}">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <div class="d-flex align-items-center flex-wrap gap-2">
+            <span class="duo-pill">Oración ${idx + 1} de ${set.items.length}</span>
+            ${state.p2MemoMode ? `<span class="duo-pill gold">${escapeHtml(it.tense)}</span>` : ""}
+            ${state.p2MemoMode ? `<span class="duo-pill green">Base: ${escapeHtml(it.base)}</span>` : ""}
           </div>
-
-          <div class="fs-5 lh-lg mb-3">
-            ${renderDuoText(it.before)}
-            <input type="text" class="inline-input ${ok === true ? "correct" : ok === false ? "wrong" : ""}" data-p2inp="${it.id}" value="${escapeHtml(val)}" placeholder="phrasal verb..." />
-            ${renderDuoText(it.after)}
+          <div class="d-flex gap-2">
+            <button type="button" class="btn-duo btn-duo-outline btn-sm" data-p2hint="${it.id}">💡 Significado</button>
+            <button type="button" class="btn-duo btn-duo-gold btn-sm" data-p2flag="${it.id}">⚑ ${flagged ? "Marcada" : "Duda"}</button>
           </div>
-
-          ${showHint ? `<div class="alert alert-secondary py-2 px-3 small mb-3">Significado: <strong>${escapeHtml(it.meaningEs)}</strong> (${escapeHtml(it.tense)})</div>` : ""}
-
-          ${state.p2MemoMode ? `
-            <div class="bg-light border rounded-3 p-2 d-flex flex-wrap gap-2">
-              ${it.options.map((opt) => `
-                <button type="button" class="bank-chip ${val === opt ? "used" : ""}" data-p2opt="${it.id}" data-val="${escapeHtml(opt)}">${escapeHtml(opt)}</button>
-              `).join("")}
-            </div>
-          ` : ""}
-
-          ${ok !== undefined ? `
-            <div class="alert ${ok ? "alert-success" : "alert-danger"} py-2 px-3 small mt-3 mb-0">
-              ${ok ? "✓ ¡Correcto! " : `✗ Respuesta esperada: <strong>${escapeHtml(it.answer)}</strong> — `}
-              ${escapeHtml(it.explanation)}
-            </div>
-          ` : ""}
         </div>
+
+        <div class="fs-5 lh-lg mb-3">
+          ${renderDuoText(it.before)}
+          <input type="text" class="inline-input ${ok === true ? "correct" : ok === false ? "wrong" : ""}" data-p2inp="${it.id}" value="${escapeHtml(val)}" placeholder="phrasal verb..." />
+          ${renderDuoText(it.after)}
+        </div>
+
+        ${showHint ? `<div class="alert alert-secondary rounded-3 py-2 px-3 small mb-3">Significado: <strong>${escapeHtml(it.meaningEs)}</strong> (${escapeHtml(it.tense)})</div>` : ""}
+
+        ${state.p2MemoMode ? `
+          <div class="duo-subcard p-2 d-flex flex-wrap gap-2">
+            ${it.options.map((opt) => `
+              <button type="button" class="bank-chip ${val === opt ? "used" : ""}" data-p2opt="${it.id}" data-val="${escapeHtml(opt)}">${escapeHtml(opt)}</button>
+            `).join("")}
+          </div>
+        ` : ""}
+
+        ${ok !== undefined ? `
+          <div class="alert ${ok ? "alert-success" : "alert-danger"} rounded-3 py-2 px-3 small mt-3 mb-0">
+            ${ok ? "✓ ¡Correcto! " : `✗ Respuesta esperada: <strong>${escapeHtml(it.answer)}</strong> — `}
+            ${escapeHtml(it.explanation)}
+          </div>
+        ` : ""}
       </div>
     `;
   }
@@ -1121,9 +1111,12 @@
     const hintMap = state.p2Hints[set.id] || {};
 
     let correctCount = 0;
-    if (chkMap) {
-      set.items.forEach((it) => { if (chkMap[it.id]) correctCount += 1; });
-    }
+    let answeredCount = 0;
+    set.items.forEach((it) => {
+      if (ansMap[it.id] && ansMap[it.id].trim()) answeredCount += 1;
+      if (chkMap && chkMap[it.id]) correctCount += 1;
+    });
+    const pct = Math.round((answeredCount / set.items.length) * 100);
 
     const curIdx = Math.min(state.p2CurrentItem, set.items.length - 1);
     const stepDots = set.items.map((it, idx) => {
@@ -1143,57 +1136,59 @@
       : `<div class="d-grid gap-3">${set.items.map((it, idx) => renderPart2ItemCard(set, it, idx, ansMap, chkMap, flagMap, hintMap)).join("")}</div>`;
 
     el.innerHTML = `
-      <div class="card border-0 shadow-sm">
-        <div class="card-body p-3 p-md-4">
-          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-            <div>
-              <span class="badge text-bg-light border text-pm mb-1">Formato Examen 2 · Phrasal Verbs</span>
-              <h2 class="h5 fw-bold text-pm mb-0">${escapeHtml(set.title)}</h2>
-            </div>
-
-            <div class="d-flex align-items-center flex-wrap gap-2">
-              <select id="p2SetSelect" class="form-select form-select-sm" style="width: auto; min-width: 115px;">
-                ${window.EXAM_PART2.map((s, idx) => `<option value="${idx}" ${idx === state.p2Idx ? "selected" : ""}>Set ${idx + 1}</option>`).join("")}
-              </select>
-
-              <div class="form-check form-switch m-0 d-flex align-items-center gap-2 border rounded-pill px-2 py-1 bg-light">
-                <input class="form-check-input m-0" type="checkbox" role="switch" id="p2ModeToggle" ${state.p2MemoMode ? "checked" : ""} />
-                <label class="form-check-label small fw-semibold text-nowrap" for="p2ModeToggle">
-                  ${state.p2MemoMode ? "Con opciones" : "Examen real"}
-                </label>
-              </div>
-
-              <button type="button" class="btn btn-outline-secondary btn-sm" id="p2LayoutToggle">
-                ${state.p2FocusMode ? "Ver todas" : "1 a la vez"}
-              </button>
-            </div>
+      <div class="duo-card p-3 p-md-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <div>
+            <span class="duo-pill mb-1">Formato Examen 2 · Phrasal Verbs</span>
+            <h2 class="h5 fw-bold text-duo-ink mb-0">${escapeHtml(set.title)}</h2>
           </div>
 
-          <div class="d-flex align-items-center flex-wrap gap-1 mb-3">${stepDots}</div>
+          <div class="d-flex align-items-center flex-wrap gap-2">
+            <select id="p2SetSelect" class="form-select form-select-sm border-2 rounded-3" style="width: auto; min-width: 120px;">
+              ${window.EXAM_PART2.map((s, idx) => `<option value="${idx}" ${idx === state.p2Idx ? "selected" : ""}>Set ${idx + 1}</option>`).join("")}
+            </select>
 
-          ${bodyCards}
-
-          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
-            ${state.p2FocusMode ? `
-              <div class="d-flex gap-2">
-                <button type="button" class="btn btn-outline-secondary btn-sm" id="p2PrevBtn" ${curIdx === 0 ? "disabled" : ""}>← Anterior</button>
-                <button type="button" class="btn btn-outline-secondary btn-sm" id="p2NextBtn" ${curIdx === set.items.length - 1 ? "disabled" : ""}>Siguiente →</button>
-              </div>
-            ` : `<div></div>`}
-
-            <div class="d-flex flex-wrap gap-2">
-              <button type="button" class="btn btn-pm" id="p2CheckBtn">Corregir Set</button>
-              ${chkMap ? `<button type="button" class="btn btn-outline-warning" id="p2RetryErrBtn">Reintentar solo errores</button>` : ""}
-              <button type="button" class="btn btn-outline-secondary" id="p2ResetBtn">Reiniciar</button>
+            <div class="form-check form-switch m-0 d-flex align-items-center gap-2 border border-2 rounded-pill px-2 py-1 bg-white">
+              <input class="form-check-input m-0" type="checkbox" role="switch" id="p2ModeToggle" ${state.p2MemoMode ? "checked" : ""} />
+              <label class="form-check-label small fw-bold text-nowrap" for="p2ModeToggle">
+                ${state.p2MemoMode ? "Con opciones" : "Examen real"}
+              </label>
             </div>
+
+            <button type="button" class="btn-duo btn-duo-outline btn-sm" id="p2LayoutToggle">
+              ${state.p2FocusMode ? "Ver todas" : "1 a la vez"}
+            </button>
           </div>
-
-          ${chkMap ? `
-            <div class="alert ${correctCount === set.items.length ? "alert-success" : "alert-warning"} mt-3 mb-0 fw-bold">
-              Resultado: ${correctCount} / ${set.items.length} correctas
-            </div>
-          ` : ""}
         </div>
+
+        <div class="duo-progress mb-3">
+          <div class="duo-progress-bar" style="width: ${pct}%;"></div>
+        </div>
+
+        <div class="d-flex align-items-center flex-wrap gap-1 mb-3">${stepDots}</div>
+
+        ${bodyCards}
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
+          ${state.p2FocusMode ? `
+            <div class="d-flex gap-2">
+              <button type="button" class="btn-duo btn-duo-outline btn-sm" id="p2PrevBtn" ${curIdx === 0 ? "disabled" : ""}>← Anterior</button>
+              <button type="button" class="btn-duo btn-duo-blue btn-sm" id="p2NextBtn" ${curIdx === set.items.length - 1 ? "disabled" : ""}>Siguiente →</button>
+            </div>
+          ` : `<div></div>`}
+
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn-duo btn-duo-green" id="p2CheckBtn">Comprobar Set</button>
+            ${chkMap ? `<button type="button" class="btn-duo btn-duo-gold" id="p2RetryErrBtn">Reintentar errores</button>` : ""}
+            <button type="button" class="btn-duo btn-duo-outline" id="p2ResetBtn">Reiniciar</button>
+          </div>
+        </div>
+
+        ${chkMap ? `
+          <div class="alert ${correctCount === set.items.length ? "alert-success" : "alert-warning"} rounded-4 border-2 mt-3 mb-0 fw-bold">
+            Resultado: ${correctCount} / ${set.items.length} correctas
+          </div>
+        ` : ""}
       </div>
     `;
 
@@ -1294,7 +1289,7 @@
     });
   }
 
-  // === VIEW 7: PART 3 (LONG PARAGRAPH + FOCUSED SINGLE-QUESTION CARD) ===
+  // === VIEW 7: PART 3 (LONG PARAGRAPH + FOCUSED CARD) ===
   function renderPart3() {
     const el = document.getElementById("view-part3");
     const textObj = window.EXAM_PART3[state.p3Idx];
@@ -1307,9 +1302,12 @@
     const activeQ = textObj.questions.find((q) => q.num === activeNum) || textObj.questions[0];
 
     let correctCount = 0;
-    if (chkMap) {
-      textObj.questions.forEach((q) => { if (chkMap[q.num]) correctCount += 1; });
-    }
+    let answeredCount = 0;
+    textObj.questions.forEach((q) => {
+      if (ansMap[q.num]) answeredCount += 1;
+      if (chkMap && chkMap[q.num]) correctCount += 1;
+    });
+    const pct = Math.round((answeredCount / totalQ) * 100);
 
     const readingHtml = textObj.paragraphs.map((p) => `
       <p>${renderParagraphWithBlanks(p, (numStr) => {
@@ -1343,90 +1341,90 @@
     const okActive = chkMap ? chkMap[activeQ.num] : undefined;
 
     el.innerHTML = `
-      <div class="card border-0 shadow-sm">
-        <div class="card-body p-3 p-md-4">
-          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-            <div>
-              <span class="badge text-bg-light border text-pm mb-1">${escapeHtml(textObj.unit)} · 4 opciones por espacio</span>
-              <h2 class="h5 fw-bold text-pm mb-0">${escapeHtml(textObj.title)}</h2>
-            </div>
-            <select id="p3TextSelect" class="form-select form-select-sm" style="width: auto; min-width: 115px;">
-              ${window.EXAM_PART3.map((t, idx) => `<option value="${idx}" ${idx === state.p3Idx ? "selected" : ""}>Texto ${idx + 1}</option>`).join("")}
-            </select>
+      <div class="duo-card p-3 p-md-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <div>
+            <span class="duo-pill mb-1">${escapeHtml(textObj.unit)} · 4 opciones por espacio</span>
+            <h2 class="h5 fw-bold text-duo-ink mb-0">${escapeHtml(textObj.title)}</h2>
           </div>
-
-          <div class="row g-3 align-items-start">
-            <div class="col-lg-7">
-              <div class="reading-box">${readingHtml}</div>
-            </div>
-
-            <div class="col-lg-5">
-              <div class="card border shadow-none bg-light">
-                <div class="card-body p-3">
-                  <div class="d-flex flex-wrap gap-1 mb-3">${dotsHtml}</div>
-
-                  <div class="d-flex justify-content-between align-items-center mb-2">
-                    <strong class="text-pm">Espacio (${activeQ.num}) de ${totalQ}</strong>
-                    <button type="button" class="btn btn-outline-warning btn-sm" data-p3flag="${activeQ.num}">
-                      ⚑ ${flagMap[activeQ.num] ? "Marcada" : "Duda"}
-                    </button>
-                  </div>
-
-                  <div class="d-grid gap-2">
-                    ${activeQ.options.map((opt, idx) => {
-                      let btnCls = "btn text-start fw-semibold ";
-                      if (okActive !== undefined && opt === activeQ.answer) {
-                        btnCls += "btn-success";
-                      } else if (okActive === false && sel === opt) {
-                        btnCls += "btn-danger";
-                      } else if (sel === opt) {
-                        btnCls += "btn-pm";
-                      } else {
-                        btnCls += "btn-outline-secondary bg-white text-dark";
-                      }
-                      return `<button type="button" class="${btnCls}" data-p3opt="${activeQ.num}" data-val="${escapeHtml(opt)}"><strong>${letters[idx]})</strong> ${escapeHtml(opt)}</button>`;
-                    }).join("")}
-                  </div>
-
-                  ${okActive !== undefined ? `
-                    <div class="alert ${okActive ? "alert-success" : "alert-danger"} py-2 px-3 small mt-3 mb-0">
-                      ${okActive ? "✓ ¡Correcto! " : `✗ Correcta: <strong>${escapeHtml(activeQ.answer)}</strong> — `}
-                      ${escapeHtml(activeQ.explanation)}
-                    </div>
-                  ` : ""}
-
-                  <div class="d-flex justify-content-between mt-3">
-                    <button type="button" class="btn btn-outline-secondary btn-sm" id="p3PrevBtn" ${activeNum === 1 ? "disabled" : ""}>← Anterior</button>
-                    <button type="button" class="btn btn-outline-secondary btn-sm" id="p3NextBtn" ${activeNum === totalQ ? "disabled" : ""}>Siguiente →</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="d-flex flex-wrap gap-2 mt-3">
-                <button type="button" class="btn btn-pm" id="p3CheckBtn">Corregir Texto</button>
-                ${chkMap ? `<button type="button" class="btn btn-outline-warning" id="p3RetryErrBtn">Reintentar errores</button>` : ""}
-                <button type="button" class="btn btn-outline-secondary" id="p3ResetBtn">Reiniciar</button>
-              </div>
-            </div>
-          </div>
-
-          ${chkMap ? `
-            <div class="alert ${correctCount === totalQ ? "alert-success" : "alert-warning"} mt-3 mb-2 fw-bold">
-              Resultado: ${correctCount} / ${totalQ} correctas
-            </div>
-            <div class="d-grid gap-2">
-              ${textObj.questions.map((q) => {
-                const ok = chkMap[q.num];
-                return `
-                  <div class="alert ${ok ? "alert-success" : "alert-danger"} py-2 px-3 mb-0 small">
-                    <strong>(${q.num}) ${ok ? "✓" : "✗"}</strong> Elegiste: <em>${escapeHtml(ansMap[q.num] || "vacío")}</em> ·
-                    Correcta: <strong>${escapeHtml(q.answer)}</strong> — ${escapeHtml(q.explanation)}
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          ` : ""}
+          <select id="p3TextSelect" class="form-select form-select-sm border-2 rounded-3" style="width: auto; min-width: 120px;">
+            ${window.EXAM_PART3.map((t, idx) => `<option value="${idx}" ${idx === state.p3Idx ? "selected" : ""}>Texto ${idx + 1}</option>`).join("")}
+          </select>
         </div>
+
+        <div class="duo-progress mb-3">
+          <div class="duo-progress-bar" style="width: ${pct}%;"></div>
+        </div>
+
+        <div class="row g-3 align-items-start">
+          <div class="col-lg-7">
+            <div class="reading-box">${readingHtml}</div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="duo-subcard p-3">
+              <div class="d-flex flex-wrap gap-1 mb-3">${dotsHtml}</div>
+
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <strong class="text-duo-ink">Espacio (${activeQ.num}) de ${totalQ}</strong>
+                <button type="button" class="btn-duo btn-duo-gold btn-sm" data-p3flag="${activeQ.num}">
+                  ⚑ ${flagMap[activeQ.num] ? "Marcada" : "Duda"}
+                </button>
+              </div>
+
+              <div class="d-grid gap-2">
+                ${activeQ.options.map((opt, idx) => {
+                  let btnCls = "btn-duo text-start ";
+                  if (okActive !== undefined && opt === activeQ.answer) {
+                    btnCls += "btn-duo-green";
+                  } else if (okActive === false && sel === opt) {
+                    btnCls += "btn-duo-red";
+                  } else if (sel === opt) {
+                    btnCls += "btn-duo-blue";
+                  } else {
+                    btnCls += "btn-duo-outline";
+                  }
+                  return `<button type="button" class="${btnCls}" data-p3opt="${activeQ.num}" data-val="${escapeHtml(opt)}"><strong>${letters[idx]})</strong> ${escapeHtml(opt)}</button>`;
+                }).join("")}
+              </div>
+
+              ${okActive !== undefined ? `
+                <div class="alert ${okActive ? "alert-success" : "alert-danger"} rounded-3 py-2 px-3 small mt-3 mb-0">
+                  ${okActive ? "✓ ¡Correcto! " : `✗ Correcta: <strong>${escapeHtml(activeQ.answer)}</strong> — `}
+                  ${escapeHtml(activeQ.explanation)}
+                </div>
+              ` : ""}
+
+              <div class="d-flex justify-content-between mt-3">
+                <button type="button" class="btn-duo btn-duo-outline btn-sm" id="p3PrevBtn" ${activeNum === 1 ? "disabled" : ""}>← Anterior</button>
+                <button type="button" class="btn-duo btn-duo-blue btn-sm" id="p3NextBtn" ${activeNum === totalQ ? "disabled" : ""}>Siguiente →</button>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <button type="button" class="btn-duo btn-duo-green" id="p3CheckBtn">Comprobar</button>
+              ${chkMap ? `<button type="button" class="btn-duo btn-duo-gold" id="p3RetryErrBtn">Reintentar errores</button>` : ""}
+              <button type="button" class="btn-duo btn-duo-outline" id="p3ResetBtn">Reiniciar</button>
+            </div>
+          </div>
+        </div>
+
+        ${chkMap ? `
+          <div class="alert ${correctCount === totalQ ? "alert-success" : "alert-warning"} rounded-4 border-2 mt-3 mb-2 fw-bold">
+            Resultado: ${correctCount} / ${totalQ} correctas
+          </div>
+          <div class="d-grid gap-2">
+            ${textObj.questions.map((q) => {
+              const ok = chkMap[q.num];
+              return `
+                <div class="alert ${ok ? "alert-success" : "alert-danger"} rounded-3 py-2 px-3 mb-0 small">
+                  <strong>(${q.num}) ${ok ? "✓" : "✗"}</strong> Elegiste: <em>${escapeHtml(ansMap[q.num] || "vacío")}</em> ·
+                  Correcta: <strong>${escapeHtml(q.answer)}</strong> — ${escapeHtml(q.explanation)}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : ""}
       </div>
     `;
 
@@ -1532,71 +1530,67 @@
     `).join("");
 
     el.innerHTML = `
-      <div class="card border-0 shadow-sm">
-        <div class="card-body p-3 p-md-4">
-          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-            <div>
-              <span class="badge text-bg-light border text-pm mb-1">${escapeHtml(cloze.unit)} · Palabras Pequeñas y Conectores</span>
-              <h2 class="h5 fw-bold text-pm mb-0">${escapeHtml(cloze.title)}</h2>
-            </div>
-
-            <div class="d-flex align-items-center flex-wrap gap-2">
-              <select id="p4ClozeSelect" class="form-select form-select-sm" style="width: auto; min-width: 115px;">
-                ${window.EXAM_PART4.map((c, idx) => `<option value="${idx}" ${idx === state.p4Idx ? "selected" : ""}>Texto ${idx + 1}</option>`).join("")}
-              </select>
-
-              <div class="form-check form-switch m-0 d-flex align-items-center gap-2 border rounded-pill px-2 py-1 bg-light">
-                <input class="form-check-input m-0" type="checkbox" role="switch" id="p4ModeToggle" ${state.p4PracticeMode ? "checked" : ""} />
-                <label class="form-check-label small fw-semibold text-nowrap" for="p4ModeToggle">
-                  ${state.p4PracticeMode ? "Con opciones y pistas" : "Examen real"}
-                </label>
-              </div>
-            </div>
+      <div class="duo-card p-3 p-md-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <div>
+            <span class="duo-pill mb-1">${escapeHtml(cloze.unit)} · Palabras Pequeñas y Conectores</span>
+            <h2 class="h5 fw-bold text-duo-ink mb-0">${escapeHtml(cloze.title)}</h2>
           </div>
 
-          <div class="reading-box mb-3">${readingHtml}</div>
+          <div class="d-flex align-items-center flex-wrap gap-2">
+            <select id="p4ClozeSelect" class="form-select form-select-sm border-2 rounded-3" style="width: auto; min-width: 120px;">
+              ${window.EXAM_PART4.map((c, idx) => `<option value="${idx}" ${idx === state.p4Idx ? "selected" : ""}>Texto ${idx + 1}</option>`).join("")}
+            </select>
 
-          ${state.p4PracticeMode ? `
-            <div class="card bg-light border mb-3">
-              <div class="card-body p-3">
-                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-                  <span class="small text-muted">Espacio activo: <strong class="text-pm" id="p4ActiveLabel">(${escapeHtml(state.p4ActiveBlank)})</strong></span>
-                  <div class="d-flex gap-2">
-                    <button type="button" class="btn btn-outline-secondary btn-sm" id="p4HintActiveBtn">💡 Pista (<span id="p4HintNum">${escapeHtml(state.p4ActiveBlank)}</span>)</button>
-                    <button type="button" class="btn btn-outline-warning btn-sm" id="p4FlagActiveBtn">⚑ ${flagMap[state.p4ActiveBlank] ? "Quitar duda" : `Duda (${escapeHtml(state.p4ActiveBlank)})`}</button>
-                  </div>
-                </div>
-                ${hintMap[state.p4ActiveBlank] ? `<div class="alert alert-secondary py-2 px-3 small mb-2">Pista (${escapeHtml(state.p4ActiveBlank)}): ${escapeHtml(cloze.hints[state.p4ActiveBlank])}</div>` : ""}
-                <div class="d-flex flex-wrap gap-2">
-                  ${cloze.wordBank.map((w) => `<button type="button" class="bank-chip" data-p4chip="${escapeHtml(w)}">${escapeHtml(w)}</button>`).join("")}
-                </div>
-              </div>
+            <div class="form-check form-switch m-0 d-flex align-items-center gap-2 border border-2 rounded-pill px-2 py-1 bg-white">
+              <input class="form-check-input m-0" type="checkbox" role="switch" id="p4ModeToggle" ${state.p4PracticeMode ? "checked" : ""} />
+              <label class="form-check-label small fw-bold text-nowrap" for="p4ModeToggle">
+                ${state.p4PracticeMode ? "Con opciones y pistas" : "Examen real"}
+              </label>
             </div>
-          ` : ""}
-
-          <div class="d-flex flex-wrap gap-2">
-            <button type="button" class="btn btn-pm" id="p4CheckBtn">Corregir Open Cloze</button>
-            ${chkMap ? `<button type="button" class="btn btn-outline-warning" id="p4RetryErrBtn">Reintentar solo errores</button>` : ""}
-            <button type="button" class="btn btn-outline-secondary" id="p4ResetBtn">Reiniciar</button>
           </div>
-
-          ${chkMap ? `
-            <div class="alert ${correctCount === keys.length ? "alert-success" : "alert-warning"} mt-3 mb-2 fw-bold">
-              Resultado: ${correctCount} / ${keys.length} correctas
-            </div>
-            <div class="d-grid gap-2">
-              ${keys.map((k) => {
-                const ok = chkMap[k];
-                return `
-                  <div class="alert ${ok ? "alert-success" : "alert-danger"} py-2 px-3 mb-0 small">
-                    <strong>(${k}) ${ok ? "✓" : "✗"}</strong> Tu respuesta: <em>${escapeHtml(ansMap[k] || "vacío")}</em> ·
-                    Correcta: <strong>${escapeHtml(cloze.answers[k])}</strong> — ${escapeHtml(cloze.explanations[k])}
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          ` : ""}
         </div>
+
+        <div class="reading-box mb-3">${readingHtml}</div>
+
+        ${state.p4PracticeMode ? `
+          <div class="duo-subcard p-3 mb-3">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+              <span class="small fw-semibold text-muted">Espacio activo: <strong class="text-duo-blue" id="p4ActiveLabel">(${escapeHtml(state.p4ActiveBlank)})</strong></span>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn-duo btn-duo-outline btn-sm" id="p4HintActiveBtn">💡 Pista (<span id="p4HintNum">${escapeHtml(state.p4ActiveBlank)}</span>)</button>
+                <button type="button" class="btn-duo btn-duo-gold btn-sm" id="p4FlagActiveBtn">⚑ ${flagMap[state.p4ActiveBlank] ? "Quitar duda" : `Duda (${escapeHtml(state.p4ActiveBlank)})`}</button>
+              </div>
+            </div>
+            ${hintMap[state.p4ActiveBlank] ? `<div class="alert alert-secondary rounded-3 py-2 px-3 small mb-2">Pista (${escapeHtml(state.p4ActiveBlank)}): ${escapeHtml(cloze.hints[state.p4ActiveBlank])}</div>` : ""}
+            <div class="d-flex flex-wrap gap-2">
+              ${cloze.wordBank.map((w) => `<button type="button" class="bank-chip" data-p4chip="${escapeHtml(w)}">${escapeHtml(w)}</button>`).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn-duo btn-duo-green" id="p4CheckBtn">Comprobar</button>
+          ${chkMap ? `<button type="button" class="btn-duo btn-duo-gold" id="p4RetryErrBtn">Reintentar errores</button>` : ""}
+          <button type="button" class="btn-duo btn-duo-outline" id="p4ResetBtn">Reiniciar</button>
+        </div>
+
+        ${chkMap ? `
+          <div class="alert ${correctCount === keys.length ? "alert-success" : "alert-warning"} rounded-4 border-2 mt-3 mb-2 fw-bold">
+            Resultado: ${correctCount} / ${keys.length} correctas
+          </div>
+          <div class="d-grid gap-2">
+            ${keys.map((k) => {
+              const ok = chkMap[k];
+              return `
+                <div class="alert ${ok ? "alert-success" : "alert-danger"} rounded-3 py-2 px-3 mb-0 small">
+                  <strong>(${k}) ${ok ? "✓" : "✗"}</strong> Tu respuesta: <em>${escapeHtml(ansMap[k] || "vacío")}</em> ·
+                  Correcta: <strong>${escapeHtml(cloze.answers[k])}</strong> — ${escapeHtml(cloze.explanations[k])}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : ""}
       </div>
     `;
 

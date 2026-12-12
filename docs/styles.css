@@ -1,82 +1,248 @@
 :root {
-  --pm-primary: #1e4380;
-  --pm-primary-soft: #eef4fc;
-  --pm-accent: #d97706;
-  --pm-success: #059669;
-  --pm-error: #dc2626;
+  --duo-green: #58cc02;
+  --duo-green-dark: #58a700;
+  --duo-green-hover: #61e002;
+  --duo-green-soft: #d7ffb8;
+
+  --duo-blue: #1cb0f6;
+  --duo-blue-dark: #1899d6;
+  --duo-blue-soft: #ddf4ff;
+
+  --duo-gold: #ffc800;
+  --duo-gold-dark: #e5a400;
+  --duo-orange: #ff9600;
+  --duo-orange-soft: #fff3d6;
+
+  --duo-red: #ff4b4b;
+  --duo-red-dark: #ea2b2b;
+  --duo-red-soft: #ffdfe0;
+
+  --duo-ink: #3c3c3c;
+  --duo-muted: #777777;
+  --duo-border: #e5e5e5;
+  --duo-bg: #f7f7f7;
 }
 
 html {
-  scroll-padding-top: 76px;
+  scroll-padding-top: 78px;
 }
 
 body.bg-app {
-  background: #f5f7fb;
-  color: #1e293b;
-  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--duo-bg);
+  color: var(--duo-ink);
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .hidden {
   display: none !important;
 }
 
-.text-pm {
-  color: var(--pm-primary) !important;
+.text-duo-ink {
+  color: var(--duo-ink) !important;
 }
 
-.btn-pm {
-  background-color: var(--pm-primary);
-  border-color: var(--pm-primary);
-  color: #ffffff;
+.text-duo-green {
+  color: var(--duo-green-dark) !important;
 }
 
-.btn-pm:hover {
-  background-color: #163567;
-  border-color: #163567;
-  color: #ffffff;
+.text-duo-blue {
+  color: var(--duo-blue-dark) !important;
 }
 
 .app-bar {
-  min-height: 56px;
+  min-height: 60px;
   z-index: 1030;
+  border-bottom: 2px solid var(--duo-border) !important;
 }
 
 .app-main {
   max-width: 960px;
 }
 
-/* 4 círculos Paul Müller */
-.brand-dots {
+/* Tarjetas estilo Duolingo */
+.duo-card {
+  background: #ffffff;
+  border: 2px solid var(--duo-border);
+  border-bottom: 4px solid var(--duo-border);
+  border-radius: 18px;
+}
+
+.duo-subcard {
+  background: #f7f7f7;
+  border: 2px solid var(--duo-border);
+  border-radius: 16px;
+}
+
+/* Botones táctiles 3D */
+.btn-duo {
+  font-weight: 800;
+  border-radius: 14px;
+  padding: 9px 18px;
+  border: 2px solid transparent;
+  border-bottom-width: 4px;
+  transition: transform 0.08s ease, border-bottom-width 0.08s ease, background-color 0.12s ease;
+  cursor: pointer;
+}
+
+.btn-duo.btn-sm {
+  padding: 5px 12px;
+  font-size: 0.85rem;
+  border-radius: 12px;
+  border-bottom-width: 3px;
+}
+
+.btn-duo:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.btn-duo:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-duo-green {
+  background: var(--duo-green);
+  border-color: var(--duo-green-dark);
+  color: #ffffff;
+}
+.btn-duo-green:hover:not(:disabled) {
+  background: var(--duo-green-hover);
+  color: #ffffff;
+}
+
+.btn-duo-blue {
+  background: var(--duo-blue);
+  border-color: var(--duo-blue-dark);
+  color: #ffffff;
+}
+.btn-duo-blue:hover:not(:disabled) {
+  background: #2bb9fc;
+  color: #ffffff;
+}
+
+.btn-duo-gold {
+  background: var(--duo-gold);
+  border-color: var(--duo-gold-dark);
+  color: var(--duo-ink);
+}
+.btn-duo-gold:hover:not(:disabled) {
+  background: #ffd32a;
+  color: var(--duo-ink);
+}
+
+.btn-duo-red {
+  background: var(--duo-red);
+  border-color: var(--duo-red-dark);
+  color: #ffffff;
+}
+.btn-duo-red:hover:not(:disabled) {
+  background: #ff6262;
+  color: #ffffff;
+}
+
+.btn-duo-outline {
+  background: #ffffff;
+  border-color: var(--duo-border);
+  color: var(--duo-ink);
+}
+.btn-duo-outline:hover:not(:disabled) {
+  background: #f2f2f2;
+  border-color: #d4d4d4;
+  color: var(--duo-ink);
+}
+
+/* Barra de progreso gruesa estilo Duolingo */
+.duo-progress {
+  height: 16px;
+  background: #e5e5e5;
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.duo-progress-bar {
+  height: 100%;
+  background: var(--duo-green);
+  border-radius: 999px;
+  position: relative;
+  transition: width 0.3s ease;
+}
+
+.duo-progress-bar::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 8px;
+  right: 8px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+/* Badges / Pills */
+.duo-pill {
   display: inline-flex;
   align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--duo-blue-soft);
+  color: var(--duo-blue-dark);
+  border: 2px solid #b8e7ff;
 }
 
-.dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  margin-left: -3px;
-  opacity: 0.92;
+.duo-pill.green {
+  background: var(--duo-green-soft);
+  color: var(--duo-green-dark);
+  border-color: #a5e870;
 }
-.dot:first-child { margin-left: 0; }
-.d1 { background: #e67e22; }
-.d2 { background: #94a3b8; }
-.d3 { background: #2b579a; }
-.d4 { background: #eab308; }
 
-/* Drawer activo */
+.duo-pill.gold {
+  background: var(--duo-orange-soft);
+  color: #b45309;
+  border-color: #ffd67a;
+}
+
+/* Drawer izquierdo estilo Duolingo */
 .nav-item-btn {
   font-size: 0.94rem;
-  font-weight: 500;
-  padding: 0.72rem 1rem;
-  border-left: 3px solid transparent;
+  font-weight: 700;
+  color: #4b4b4b;
+  padding: 0.68rem 0.95rem;
+  margin: 3px 10px;
+  width: calc(100% - 20px);
+  border-radius: 14px !important;
+  border: 2px solid transparent !important;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.nav-item-btn:hover {
+  background: #f5f5f5;
 }
 
 .nav-item-btn.active {
-  background-color: var(--pm-primary-soft);
-  color: var(--pm-primary);
+  background: var(--duo-blue-soft) !important;
+  color: var(--duo-blue-dark) !important;
+  border: 2px solid #84d8ff !important;
+  font-weight: 800;
+}
+
+/* Nav pills internas */
+.nav-pills .nav-link {
+  border-radius: 12px;
   font-weight: 700;
-  border-left-color: var(--pm-primary);
+  color: var(--duo-muted);
+  border: 2px solid var(--duo-border);
+  background: #ffffff;
+}
+
+.nav-pills .nav-link.active {
+  background: var(--duo-blue-soft);
+  color: var(--duo-blue-dark);
+  border-color: var(--duo-blue);
 }
 
 .view {
@@ -93,18 +259,19 @@ body.bg-app {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Modo Duolingo */
+/* Modo Duolingo (palabras interactivas + burbuja blanca) */
 body.duo-on .duo-word {
-  border-bottom: 2px dotted #94a3b8;
+  border-bottom: 2px dashed #afafaf;
   cursor: help;
-  border-radius: 3px;
-  padding: 0 1px;
+  border-radius: 4px;
+  padding: 0 2px;
   transition: background 0.12s, border-color 0.12s;
 }
 
 body.duo-on .duo-word:hover {
-  background: #fef3c7;
-  border-bottom-color: var(--pm-accent);
+  background: var(--duo-blue-soft);
+  border-bottom-color: var(--duo-blue);
+  color: var(--duo-blue-dark);
 }
 
 body:not(.duo-on) .duo-word {
@@ -115,65 +282,71 @@ body:not(.duo-on) .duo-word {
 .duo-tooltip {
   position: fixed;
   z-index: 1085;
-  width: 270px;
+  width: 275px;
   max-width: calc(100vw - 24px);
-  background: #1e293b;
-  color: #f8fafc;
-  border-radius: 12px;
+  background: #ffffff;
+  color: var(--duo-ink);
+  border: 2px solid var(--duo-border);
+  border-bottom: 4px solid var(--duo-border);
+  border-radius: 16px;
   padding: 12px 14px;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.3);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
   font-size: 0.88rem;
 }
 
 .duo-tip-word {
-  font-weight: 700;
-  color: #fde68a;
-  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--duo-blue-dark);
+  font-size: 0.96rem;
 }
 
 .duo-tip-cat {
   font-size: 0.72rem;
-  background: rgba(255, 255, 255, 0.14);
-  padding: 2px 7px;
+  font-weight: 800;
+  background: var(--duo-orange-soft);
+  color: #b45309;
+  padding: 2px 8px;
   border-radius: 999px;
-  color: #cbd5e1;
 }
 
 .duo-tip-es {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--duo-green-dark);
   margin-bottom: 4px;
 }
 
 .duo-tip-note {
   font-size: 0.8rem;
-  color: #cbd5e1;
+  color: var(--duo-muted);
   margin-bottom: 8px;
 }
 
 .duo-speak-btn {
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  border: 2px solid var(--duo-border);
+  border-bottom: 3px solid var(--duo-border);
+  background: #ffffff;
+  color: var(--duo-blue-dark);
+  font-weight: 800;
   font-size: 0.78rem;
-  padding: 3px 9px;
-  border-radius: 7px;
+  padding: 3px 10px;
+  border-radius: 10px;
   cursor: pointer;
 }
 
 .duo-speak-btn:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: var(--duo-blue-soft);
+  border-color: var(--duo-blue);
 }
 
 /* Lectura y huecos */
 .reading-box {
-  background: #fcfdff;
-  border: 1px solid #dee2e6;
-  border-radius: 12px;
+  background: #ffffff;
+  border: 2px solid var(--duo-border);
+  border-radius: 16px;
   padding: 18px 20px;
-  font-size: 1.03rem;
-  line-height: 2.15;
+  font-size: 1.04rem;
+  line-height: 2.2;
 }
 
 .reading-box p:last-child {
@@ -185,133 +358,151 @@ body:not(.duo-on) .duo-word {
   align-items: center;
   gap: 4px;
   min-width: 125px;
-  padding: 1px 9px;
+  padding: 1px 10px;
   margin: 2px 3px;
-  border: 2px dashed #94a3b8;
-  border-radius: 8px;
-  background: #f8fafc;
-  color: var(--pm-primary);
-  font-weight: 700;
-  font-size: 0.94rem;
+  border: 2px dashed #bdbdbd;
+  border-radius: 12px;
+  background: #f7f7f7;
+  color: var(--duo-ink);
+  font-weight: 800;
+  font-size: 0.93rem;
   cursor: pointer;
   transition: all 0.14s;
 }
 
 .blank-slot.active {
-  border-color: var(--pm-primary);
+  border-color: var(--duo-blue);
   border-style: solid;
-  background: var(--pm-primary-soft);
-  box-shadow: 0 0 0 3px rgba(30, 67, 128, 0.15);
+  background: var(--duo-blue-soft);
+  color: var(--duo-blue-dark);
+  box-shadow: 0 0 0 3px rgba(28, 176, 246, 0.2);
 }
 
 .blank-slot.filled {
   border-style: solid;
-  border-color: #60a5fa;
-  background: #eff6ff;
+  border-color: #84d8ff;
+  border-bottom-width: 3px;
+  background: var(--duo-blue-soft);
+  color: var(--duo-blue-dark);
 }
 
 .blank-slot.flagged {
-  box-shadow: 0 0 0 2px #f59e0b;
+  box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.5);
 }
 
 .blank-slot.correct {
-  border-color: var(--pm-success);
-  background: #ecfdf5;
-  color: var(--pm-success);
+  border-color: var(--duo-green-dark);
+  background: var(--duo-green-soft);
+  color: var(--duo-green-dark);
 }
 
 .blank-slot.wrong {
-  border-color: var(--pm-error);
-  background: #fef2f2;
-  color: var(--pm-error);
+  border-color: var(--duo-red-dark);
+  background: var(--duo-red-soft);
+  color: var(--duo-red-dark);
 }
 
+/* Fichas de banco de palabras estilo Duolingo */
 .bank-chip {
-  border: 1px solid #cbd5e1;
+  border: 2px solid var(--duo-border);
+  border-bottom: 4px solid var(--duo-border);
   background: #ffffff;
-  color: #1e293b;
-  padding: 6px 13px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.91rem;
+  color: var(--duo-ink);
+  padding: 7px 14px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 0.92rem;
   cursor: pointer;
-  transition: all 0.12s;
+  transition: transform 0.08s, background 0.12s, border-color 0.12s;
 }
 
 .bank-chip:hover:not(:disabled) {
-  border-color: var(--pm-primary);
-  background: var(--pm-primary-soft);
+  border-color: var(--duo-blue);
+  background: var(--duo-blue-soft);
+  color: var(--duo-blue-dark);
+}
+
+.bank-chip:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
 }
 
 .bank-chip.used {
-  opacity: 0.45;
+  background: #ececec;
+  border-color: #dcdcdc;
+  border-bottom-width: 2px;
+  color: #9e9e9e;
   text-decoration: line-through;
 }
 
 /* Inputs inline */
 .inline-input {
-  border: 2px solid #cbd5e1;
-  border-radius: 8px;
+  border: 2px solid #d4d4d4;
+  border-bottom: 3px solid #d4d4d4;
+  border-radius: 12px;
   padding: 3px 10px;
   font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--pm-primary);
+  font-weight: 700;
+  color: var(--duo-blue-dark);
   width: 155px;
   max-width: 100%;
   background: #ffffff;
 }
 
 .inline-input.short {
-  width: 105px;
+  width: 108px;
 }
 
 .inline-input:focus {
   outline: none;
-  border-color: var(--pm-primary);
-  box-shadow: 0 0 0 3px rgba(30, 67, 128, 0.14);
+  border-color: var(--duo-blue);
+  background: #fbfeff;
+  box-shadow: 0 0 0 3px rgba(28, 176, 246, 0.16);
 }
 
 .inline-input.correct {
-  border-color: var(--pm-success);
-  background: #ecfdf5;
-  color: var(--pm-success);
+  border-color: var(--duo-green-dark);
+  background: var(--duo-green-soft);
+  color: var(--duo-green-dark);
 }
 
 .inline-input.wrong {
-  border-color: var(--pm-error);
-  background: #fef2f2;
-  color: var(--pm-error);
+  border-color: var(--duo-red-dark);
+  background: var(--duo-red-soft);
+  color: var(--duo-red-dark);
 }
 
 /* Tarjeta Flashcard */
 .flashcard {
-  border: 2px solid #cbd5e1;
-  border-radius: 16px;
+  border: 2px solid var(--duo-border);
+  border-bottom: 5px solid var(--duo-border);
+  border-radius: 20px;
   background: #ffffff;
-  padding: 28px 22px;
-  min-height: 225px;
+  padding: 30px 24px;
+  min-height: 235px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
   cursor: pointer;
-  transition: border-color 0.15s;
+  transition: border-color 0.15s, transform 0.1s;
 }
 
 .flashcard:hover {
-  border-color: var(--pm-primary);
+  border-color: var(--duo-blue);
 }
 
-/* Indicadores numerados 1..8 (Partes 2 y 3) */
+/* Indicadores numerados 1..8 */
 .step-dot {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  border: 1px solid #cbd5e1;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 2px solid var(--duo-border);
+  border-bottom: 3px solid var(--duo-border);
   background: #ffffff;
-  color: #475569;
-  font-weight: 700;
+  color: var(--duo-muted);
+  font-weight: 800;
   font-size: 0.85rem;
   display: inline-flex;
   align-items: center;
@@ -320,30 +511,43 @@ body:not(.duo-on) .duo-word {
 }
 
 .step-dot.filled {
-  background: #eff6ff;
-  border-color: #60a5fa;
-  color: var(--pm-primary);
+  background: var(--duo-blue-soft);
+  border-color: #84d8ff;
+  color: var(--duo-blue-dark);
 }
 
 .step-dot.flagged {
-  border-color: #f59e0b;
-  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+  border-color: var(--duo-gold-dark);
+  box-shadow: 0 0 0 2px rgba(255, 200, 0, 0.4);
 }
 
 .step-dot.correct {
-  background: #ecfdf5;
-  border-color: var(--pm-success);
-  color: var(--pm-success);
+  background: var(--duo-green-soft);
+  border-color: var(--duo-green-dark);
+  color: var(--duo-green-dark);
 }
 
 .step-dot.wrong {
-  background: #fef2f2;
-  border-color: var(--pm-error);
-  color: var(--pm-error);
+  background: var(--duo-red-soft);
+  border-color: var(--duo-red-dark);
+  color: var(--duo-red-dark);
 }
 
 .step-dot.active {
-  background: var(--pm-primary);
-  border-color: var(--pm-primary);
+  background: var(--duo-blue);
+  border-color: var(--duo-blue-dark);
   color: #ffffff;
+}
+
+/* Acordeón limpio */
+.accordion-item {
+  border: 2px solid var(--duo-border);
+  border-radius: 14px !important;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: var(--duo-blue-soft);
+  color: var(--duo-blue-dark);
 }
