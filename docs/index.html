@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Módulo 7 · Repaso estilo Duolingo</title>
+  <script>
+    try {
+      if (localStorage.getItem("modulo7_theme_v1") === "dark") {
+        document.documentElement.setAttribute("data-bs-theme", "dark");
+      }
+    } catch (_) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet" />
@@ -13,7 +20,7 @@
 <body class="bg-app">
   <!-- AppBar minimalista de 1 sola fila -->
   <nav class="navbar sticky-top bg-white app-bar">
-    <div class="container-fluid px-3 flex-nowrap gap-2">
+    <div class="container-fluid px-2 px-sm-3 flex-nowrap gap-2">
       <div class="d-flex align-items-center gap-2 app-bar-left">
         <button
           class="btn-duo btn-duo-outline btn-sm text-nowrap flex-shrink-0"
@@ -31,13 +38,23 @@
         </div>
       </div>
 
-      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+      <div class="d-flex align-items-center gap-1 gap-sm-2 flex-shrink-0">
         <div class="form-check form-switch m-0 d-flex align-items-center gap-2 border border-2 rounded-pill px-2 py-1 bg-white">
           <input class="form-check-input m-0" type="checkbox" role="switch" id="duoToggle" checked />
           <label class="form-check-label small fw-bold text-duo-green text-nowrap" for="duoToggle" title="Pasa el cursor sobre palabras subrayadas para ver su traducción">
             <span class="d-none d-sm-inline">Duolingo </span>ES
           </label>
         </div>
+
+        <button
+          id="themeToggleBtn"
+          class="btn-duo btn-duo-outline btn-sm text-nowrap"
+          type="button"
+          aria-label="Cambiar modo oscuro"
+          title="Cambiar entre modo claro y oscuro"
+        >
+          🌙
+        </button>
 
         <button
           class="btn-duo btn-duo-outline btn-sm text-nowrap"

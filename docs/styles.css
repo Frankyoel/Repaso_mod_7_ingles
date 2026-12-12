@@ -20,8 +20,29 @@
   --duo-ink: #3c3c3c;
   --duo-muted: #777777;
   --duo-border: #e5e5e5;
+  --duo-border-strong: #d4d4d4;
   --duo-bg: #f7f7f7;
+  --duo-surface: #ffffff;
+  --duo-sub-surface: #f7f7f7;
   --duo-font: "Choco cooky", "Comic Sans MS", "Comic Neue", cursive, sans-serif;
+}
+
+[data-bs-theme="dark"] {
+  --duo-bg: #131f24;
+  --duo-surface: #1b2b33;
+  --duo-sub-surface: #16242b;
+  --duo-border: #37464f;
+  --duo-border-strong: #465a65;
+  --duo-ink: #f1f5f9;
+  --duo-muted: #9cb2bc;
+
+  --duo-green-soft: #1d3b14;
+  --duo-green-dark: #78e024;
+  --duo-blue-soft: #163242;
+  --duo-blue-dark: #49c0f8;
+  --duo-orange-soft: #3a2d10;
+  --duo-red-soft: #3d1a1d;
+  --duo-red-dark: #ff6b6b;
 }
 
 html {
@@ -83,14 +104,14 @@ body.bg-app {
 
 /* Tarjetas estilo Duolingo */
 .duo-card {
-  background: #ffffff;
+  background: var(--duo-surface);
   border: 2px solid var(--duo-border);
   border-bottom: 4px solid var(--duo-border);
   border-radius: 18px;
 }
 
 .duo-subcard {
-  background: #f7f7f7;
+  background: var(--duo-sub-surface);
   border: 2px solid var(--duo-border);
   border-radius: 16px;
 }
@@ -164,13 +185,13 @@ body.bg-app {
 }
 
 .btn-duo-outline {
-  background: #ffffff;
+  background: var(--duo-surface);
   border-color: var(--duo-border);
   color: var(--duo-ink);
 }
 .btn-duo-outline:hover:not(:disabled) {
   background: #f2f2f2;
-  border-color: #d4d4d4;
+  border-color: var(--duo-border-strong);
   color: var(--duo-ink);
 }
 
@@ -258,7 +279,7 @@ body.bg-app {
   font-weight: 700;
   color: var(--duo-muted);
   border: 2px solid var(--duo-border);
-  background: #ffffff;
+  background: var(--duo-surface);
 }
 
 .nav-pills .nav-link.active {
@@ -306,7 +327,7 @@ body:not(.duo-on) .duo-word {
   z-index: 1085;
   width: 275px;
   max-width: calc(100vw - 24px);
-  background: #ffffff;
+  background: var(--duo-surface);
   color: var(--duo-ink);
   border: 2px solid var(--duo-border);
   border-bottom: 4px solid var(--duo-border);
@@ -347,7 +368,7 @@ body:not(.duo-on) .duo-word {
 .duo-speak-btn {
   border: 2px solid var(--duo-border);
   border-bottom: 3px solid var(--duo-border);
-  background: #ffffff;
+  background: var(--duo-surface);
   color: var(--duo-blue-dark);
   font-weight: 800;
   font-size: 0.78rem;
@@ -363,7 +384,7 @@ body:not(.duo-on) .duo-word {
 
 /* Lectura y huecos */
 .reading-box {
-  background: #ffffff;
+  background: var(--duo-surface);
   border: 2px solid var(--duo-border);
   border-radius: 16px;
   padding: 18px 20px;
@@ -431,7 +452,7 @@ body:not(.duo-on) .duo-word {
 .bank-chip {
   border: 2px solid var(--duo-border);
   border-bottom: 4px solid var(--duo-border);
-  background: #ffffff;
+  background: var(--duo-surface);
   color: var(--duo-ink);
   padding: 7px 14px;
   border-radius: 14px;
@@ -462,8 +483,8 @@ body:not(.duo-on) .duo-word {
 
 /* Inputs inline */
 .inline-input {
-  border: 2px solid #d4d4d4;
-  border-bottom: 3px solid #d4d4d4;
+  border: 2px solid var(--duo-border-strong);
+  border-bottom: 3px solid var(--duo-border-strong);
   border-radius: 12px;
   padding: 3px 10px;
   font-size: 0.95rem;
@@ -471,7 +492,7 @@ body:not(.duo-on) .duo-word {
   color: var(--duo-blue-dark);
   width: min(160px, 54vw);
   max-width: 100%;
-  background: #ffffff;
+  background: var(--duo-surface);
 }
 
 .inline-input.short {
@@ -502,7 +523,7 @@ body:not(.duo-on) .duo-word {
   border: 2px solid var(--duo-border);
   border-bottom: 5px solid var(--duo-border);
   border-radius: 20px;
-  background: #ffffff;
+  background: var(--duo-surface);
   padding: 30px 24px;
   min-height: 235px;
   display: flex;
@@ -525,7 +546,7 @@ body:not(.duo-on) .duo-word {
   border-radius: 10px;
   border: 2px solid var(--duo-border);
   border-bottom: 3px solid var(--duo-border);
-  background: #ffffff;
+  background: var(--duo-surface);
   color: var(--duo-muted);
   font-weight: 800;
   font-size: 0.85rem;
@@ -615,4 +636,123 @@ body:not(.duo-on) .duo-word {
     position: sticky;
     top: 76px;
   }
+}
+
+/* Ajustes específicos para Modo Oscuro */
+[data-bs-theme="dark"] .bg-white {
+  background-color: var(--duo-surface) !important;
+}
+
+[data-bs-theme="dark"] .text-dark {
+  color: var(--duo-ink) !important;
+}
+
+[data-bs-theme="dark"] .text-muted {
+  color: var(--duo-muted) !important;
+}
+
+[data-bs-theme="dark"] .btn-duo-green {
+  background: #58cc02;
+  border-color: #46a302;
+  color: #ffffff;
+}
+
+[data-bs-theme="dark"] .btn-duo-blue {
+  background: #1cb0f6;
+  border-color: #148bc4;
+  color: #ffffff;
+}
+
+[data-bs-theme="dark"] .btn-duo-gold {
+  background: #ffc800;
+  border-color: #d9a700;
+  color: #131f24;
+}
+
+[data-bs-theme="dark"] .btn-duo-red {
+  background: #ff4b4b;
+  border-color: #d93636;
+  color: #ffffff;
+}
+
+[data-bs-theme="dark"] .btn-duo-outline:hover:not(:disabled) {
+  background: #223640;
+  border-color: #4b616d;
+  color: var(--duo-ink);
+}
+
+[data-bs-theme="dark"] .duo-pill {
+  border-color: #265973;
+}
+
+[data-bs-theme="dark"] .duo-pill.green {
+  color: #89e219;
+  border-color: #3a6e1f;
+}
+
+[data-bs-theme="dark"] .duo-pill.gold {
+  color: #ffd666;
+  border-color: #7a5d1c;
+}
+
+[data-bs-theme="dark"] .duo-progress {
+  background: #2c3e47;
+}
+
+[data-bs-theme="dark"] .nav-item-btn {
+  color: #d8e4ea;
+}
+
+[data-bs-theme="dark"] .nav-item-btn:hover {
+  background: #223640;
+}
+
+[data-bs-theme="dark"] .bank-chip.used {
+  background: #24353e;
+  border-color: #324752;
+  color: #6c8490;
+}
+
+[data-bs-theme="dark"] .blank-slot {
+  background: #16242b;
+  border-color: #4b616d;
+  color: var(--duo-ink);
+}
+
+[data-bs-theme="dark"] .inline-input:focus {
+  background: #1f323b;
+}
+
+[data-bs-theme="dark"] .duo-tooltip {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+[data-bs-theme="dark"] .duo-tip-cat {
+  color: #ffd666;
+}
+
+[data-bs-theme="dark"] .offcanvas {
+  background-color: #16242b;
+  color: var(--duo-ink);
+}
+
+[data-bs-theme="dark"] .accordion-button {
+  background-color: var(--duo-surface);
+  color: var(--duo-ink);
+}
+
+[data-bs-theme="dark"] .accordion-body {
+  background-color: #16242b;
+  color: var(--duo-ink);
+}
+
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select {
+  background-color: #16242b;
+  color: var(--duo-ink);
+  border-color: var(--duo-border);
+}
+
+[data-bs-theme="dark"] .border {
+  border-color: var(--duo-border) !important;
 }

@@ -4,6 +4,7 @@
   "use strict";
 
   const STORAGE_KEY = "modulo7_progress_v1";
+  const THEME_KEY = "modulo7_theme_v1";
 
   const VIEW_TITLES = {
     home: "Inicio y Plan Express",
@@ -18,6 +19,7 @@
 
   const state = {
     view: "home",
+    darkMode: false,
     duoOn: true,
     timerOn: false,
     timerSeconds: 0,
@@ -1684,8 +1686,32 @@
     });
   }
 
+  // === THEME (LIGHT / DARK) ===
+  const themeToggleBtn = document.getElementById("themeToggleBtn");
+
+  function applyTheme(isDark) {
+    state.darkMode = !!isDark;
+    document.documentElement.setAttribute("data-bs-theme", state.darkMode ? "dark" : "light");
+    if (themeToggleBtn) {
+      themeToggleBtn.textContent = state.darkMode ? "☀️" : "🌙";
+      themeToggleBtn.setAttribute("aria-pressed", state.darkMode ? "true" : "false");
+    }
+    try {
+      localStorage.setItem(THEME_KEY, state.darkMode ? "dark" : "light");
+    } catch (_) {}
+  }
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => applyTheme(!state.darkMode));
+  }
+
   // === INIT ===
   async function init() {
+    let savedTheme = "light";
+    try {
+      savedTheme = localStorage.getItem(THEME_KEY) || "light";
+    } catch (_) {}
+    applyTheme(savedTheme === "dark");
     syncDuoClass();
     initDictionarySearch();
     await loadProgress();
