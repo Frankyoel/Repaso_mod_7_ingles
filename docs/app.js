@@ -825,9 +825,9 @@
           </div>
 
           <div class="d-flex justify-content-center flex-wrap gap-2 mt-3">
-            <button type="button" class="btn-duo btn-duo-red" id="fcAgainBtn">❌ No me la sé</button>
-            <button type="button" class="btn-duo btn-duo-gold" id="fcAlmostBtn">🤔 Casi</button>
-            <button type="button" class="btn-duo btn-duo-green" id="fcKnowBtn">✅ ¡Dominada!</button>
+            <button type="button" class="btn-duo btn-duo-red flex-grow-1 flex-sm-grow-0" id="fcAgainBtn">❌ No me la sé</button>
+            <button type="button" class="btn-duo btn-duo-gold flex-grow-1 flex-sm-grow-0" id="fcAlmostBtn">🤔 Casi</button>
+            <button type="button" class="btn-duo btn-duo-green flex-grow-1 flex-sm-grow-0" id="fcKnowBtn">✅ ¡Dominada!</button>
           </div>
         </div>
       `}
@@ -1361,7 +1361,7 @@
             <div class="reading-box">${readingHtml}</div>
           </div>
 
-          <div class="col-lg-5">
+          <div class="col-lg-5 part3-sticky">
             <div class="duo-subcard p-3">
               <div class="d-flex flex-wrap gap-1 mb-3">${dotsHtml}</div>
 

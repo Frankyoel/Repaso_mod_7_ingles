@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Módulo 7 · Repaso estilo Duolingo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="vendor/bootstrap.min.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -11,19 +14,19 @@
   <!-- AppBar minimalista de 1 sola fila -->
   <nav class="navbar sticky-top bg-white app-bar">
     <div class="container-fluid px-3 flex-nowrap gap-2">
-      <div class="d-flex align-items-center gap-2 min-w-0">
+      <div class="d-flex align-items-center gap-2 app-bar-left">
         <button
-          class="btn-duo btn-duo-outline btn-sm text-nowrap"
+          class="btn-duo btn-duo-outline btn-sm text-nowrap flex-shrink-0"
           type="button"
           data-bs-toggle="offcanvas"
           data-bs-target="#navDrawer"
           aria-controls="navDrawer"
           aria-label="Abrir menú"
         >
-          ☰ Menú
+          ☰ <span class="d-none d-sm-inline">Menú</span>
         </button>
-        <div class="d-flex align-items-center gap-2 min-w-0">
-          <span class="fs-5 lh-1" aria-hidden="true">🦉</span>
+        <div class="d-flex align-items-center gap-2 app-bar-left">
+          <span class="fs-5 lh-1 flex-shrink-0" aria-hidden="true">🦉</span>
           <span id="currentViewTitle" class="fw-bold text-duo-ink text-truncate">Inicio y Plan Express</span>
         </div>
       </div>
@@ -32,7 +35,7 @@
         <div class="form-check form-switch m-0 d-flex align-items-center gap-2 border border-2 rounded-pill px-2 py-1 bg-white">
           <input class="form-check-input m-0" type="checkbox" role="switch" id="duoToggle" checked />
           <label class="form-check-label small fw-bold text-duo-green text-nowrap" for="duoToggle" title="Pasa el cursor sobre palabras subrayadas para ver su traducción">
-            Duolingo ES
+            <span class="d-none d-sm-inline">Duolingo </span>ES
           </label>
         </div>
 
@@ -44,7 +47,7 @@
           aria-controls="toolsDrawer"
           title="Diccionario rápido y reloj"
         >
-          📚 Ayuda
+          📚 <span class="d-none d-sm-inline">Ayuda</span>
         </button>
       </div>
     </div>
@@ -138,7 +141,7 @@
   </div>
 
   <!-- Contenedor único enfocado -->
-  <main class="container py-4 app-main">
+  <main class="container px-2 px-sm-3 py-3 py-md-4 app-main">
     <section id="view-home" class="view active"></section>
     <section id="view-guide" class="view"></section>
     <section id="view-flashcards" class="view"></section>

@@ -21,16 +21,28 @@
   --duo-muted: #777777;
   --duo-border: #e5e5e5;
   --duo-bg: #f7f7f7;
+  --duo-font: "Choco cooky", "Comic Sans MS", "Comic Neue", cursive, sans-serif;
 }
 
 html {
   scroll-padding-top: 78px;
 }
 
+html, body {
+  overflow-x: clip;
+}
+
+body.bg-app, button, input, select, textarea {
+  font-family: var(--duo-font);
+}
+
 body.bg-app {
   background: var(--duo-bg);
   color: var(--duo-ink);
-  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.offcanvas {
+  max-width: 86vw;
 }
 
 .hidden {
@@ -53,6 +65,16 @@ body.bg-app {
   min-height: 60px;
   z-index: 1030;
   border-bottom: 2px solid var(--duo-border) !important;
+}
+
+.app-bar-left {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.form-select {
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .app-main {
@@ -358,6 +380,9 @@ body:not(.duo-on) .duo-word {
   align-items: center;
   gap: 4px;
   min-width: 125px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
   padding: 1px 10px;
   margin: 2px 3px;
   border: 2px dashed #bdbdbd;
@@ -444,13 +469,13 @@ body:not(.duo-on) .duo-word {
   font-size: 0.95rem;
   font-weight: 700;
   color: var(--duo-blue-dark);
-  width: 155px;
+  width: min(160px, 54vw);
   max-width: 100%;
   background: #ffffff;
 }
 
 .inline-input.short {
-  width: 108px;
+  width: min(108px, 34vw);
 }
 
 .inline-input:focus {
@@ -550,4 +575,44 @@ body:not(.duo-on) .duo-word {
 .accordion-button:not(.collapsed) {
   background-color: var(--duo-blue-soft);
   color: var(--duo-blue-dark);
+}
+
+/* Responsive móvil, tablet y escritorio */
+@media (max-width: 575.98px) {
+  .reading-box {
+    padding: 14px;
+    font-size: 0.98rem;
+    line-height: 2.1;
+  }
+  .duo-card {
+    border-radius: 14px;
+  }
+  .flashcard {
+    padding: 22px 16px;
+    min-height: 205px;
+  }
+  .inline-input,
+  .form-control,
+  .form-select {
+    font-size: 16px;
+  }
+  .step-dot {
+    width: 36px;
+    height: 36px;
+  }
+  .btn-duo {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+  }
+  .blank-slot {
+    min-width: 92px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .part3-sticky {
+    position: sticky;
+    top: 76px;
+  }
 }
